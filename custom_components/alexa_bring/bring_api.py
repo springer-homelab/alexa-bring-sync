@@ -28,10 +28,12 @@ class BringAPI:
         self.catalog_cache: list[str] = []
         self.details_cache: dict[str, dict[str, Any]] = {}
         self.catalog_sections: dict[str, tuple[str, str]] = {}
+        self.display_names: dict[str, str] = {}
         
         self._cache_file = os.path.join(self.cache_dir, "bring_auth_cache.json")
         self._catalog_file = os.path.join(self.cache_dir, "bring_catalog_cache.json")
         self._catalog_sections_file = os.path.join(self.cache_dir, "bring_catalog_sections_cache.json")
+        self._display_names_file = os.path.join(self.cache_dir, "bring_display_names_cache.json")
 
     def _get_headers(self) -> dict[str, str]:
         headers = {
@@ -140,7 +142,10 @@ class BringAPI:
         master_items: list[str] = []
         try:
             sections = await self.get_catalog_sections()
-            master_items = [v[0] for v in sections.values() if isinstance(v, (list, tuple))]
+            for k, v in sections.items():
+                if isinstance(v, (list, tuple)):
+                    master_items.append(v[0])
+                    master_items.append(k.capitalize())
         except Exception as e:
             _LOGGER.warning("Could not fetch master catalog items: %s", e)
 
@@ -236,6 +241,11 @@ class BringAPI:
                 cached = await asyncio.to_thread(_load)
                 if cached:
                     self.catalog_sections = cached
+                    if os.path.exists(self._display_names_file):
+                        def _load_disp():
+                            with open(self._display_names_file, 'r', encoding='utf-8') as f:
+                                return json.load(f)
+                        self.display_names = await asyncio.to_thread(_load_disp)
                     return self.catalog_sections
             except Exception:
                 pass
@@ -247,24 +257,61 @@ class BringAPI:
                     data = await resp.json()
                     cat = data.get('catalog', {})
                     mapping = {}
+                    display_names = {}
                     for s in cat.get('sections', []):
-                        s_name = s.get('name')
+                        s_name = s.get('sectionId') or s.get('name')
                         for item in s.get('items', []):
-                            i_name = item.get('itemId') or item.get('name')
-                            if i_name and s_name:
-                                mapping[i_name.lower()] = [i_name, s_name]
+                            icon_id = item.get('itemId')
+                            disp_name = item.get('name')
+                            if icon_id and s_name:
+                                mapping[icon_id.lower()] = [icon_id, s_name]
+                            if disp_name and s_name and icon_id:
+                                mapping[disp_name.lower()] = [icon_id, s_name]
+                                if icon_id.lower() != disp_name.lower():
+                                    display_names[icon_id.lower()] = disp_name
+                                # Normalized umlauts version (e.g. walnusse -> Baumnüsse)
+                                norm = (
+                                    disp_name.lower()
+                                    .replace('ä', 'ae')
+                                    .replace('ö', 'oe')
+                                    .replace('ü', 'ue')
+                                    .replace('ß', 'ss')
+                                )
+                                if norm not in mapping:
+                                    mapping[norm] = [icon_id, s_name]
+
+                    # Expand catalog with number variants (singular/plural) so both forms resolve to the native catalog item
+                    try:
+                        from .nlu_parser import NLUParsingEngine
+                        engine = NLUParsingEngine()
+                        for k, v in list(mapping.items()):
+                            for var in engine._generate_number_variants(k):
+                                if var not in mapping:
+                                    mapping[var] = v
+                    except Exception as e:
+                        _LOGGER.debug("Could not expand catalog number variants: %s", e)
+
                     if mapping:
                         self.catalog_sections = mapping
+                        self.display_names = display_names
                         def _save():
                             os.makedirs(os.path.dirname(self._catalog_sections_file), exist_ok=True)
                             with open(self._catalog_sections_file, 'w', encoding='utf-8') as f:
                                 json.dump(self.catalog_sections, f, ensure_ascii=False)
+                            with open(self._display_names_file, 'w', encoding='utf-8') as f:
+                                json.dump(self.display_names, f, ensure_ascii=False)
                         await asyncio.to_thread(_save)
                         return self.catalog_sections
         except Exception as e:
             _LOGGER.warning("Could not fetch Bring! catalog sections: %s", e)
 
         return self.catalog_sections
+
+    async def get_display_names(self) -> dict[str, str]:
+        """Fetch mapping of catalog itemId (lowercase) -> localized display name."""
+        if not self.display_names:
+            await self.get_catalog_sections()
+        return self.display_names
 
     async def get_item_details_map(self) -> dict[str, dict[str, Any]]:
         """Fetch custom item details (icons, sections) for the list."""
@@ -295,47 +342,94 @@ class BringAPI:
         if not list_uuid or not item_id or not icon_item_id:
             return False
 
-        url = f"{API_BASE}/v2/bringlistitemdetails/"
-        b_id = f"----bring-{uuid.uuid4()}"
-        payload = {
-            'listUuid': list_uuid,
-            'itemId': item_id,
-            'userIconItemId': icon_item_id,
-            'userSectionId': section_id or '',
-            'assignedTo': ''
-        }
+        existing_det = self.details_cache.get(item_id.lower())
+        detail_uuid = (
+            existing_det.get('uuid')
+            if existing_det and isinstance(existing_det, dict)
+            else None
+        )
 
-        chunks = []
-        for k, v in payload.items():
-            chunks.append(
-                f'--{b_id}\r\n'
-                f'Content-Disposition: form-data; name="{k}"\r\n'
-                f'Content-Type: text/plain; charset=UTF-8\r\n\r\n'
-                f'{v}\r\n'.encode('utf-8')
+        # If not in cache, fetch fresh details from server before attempting POST
+        if not detail_uuid:
+            fresh_map = await self.get_item_details_map()
+            existing_det = fresh_map.get(item_id.lower())
+            detail_uuid = (
+                existing_det.get('uuid')
+                if existing_det and isinstance(existing_det, dict)
+                else None
             )
-        chunks.append(f'--{b_id}--\r\n'.encode('utf-8'))
-        body_bytes = b"".join(chunks)
 
-        headers = self._get_headers()
-        headers['Content-Type'] = f'multipart/form-data; boundary={b_id}'
+        # If still no detail UUID exists, create one via POST
+        if not detail_uuid:
+            url = f"{API_BASE}/v2/bringlistitemdetails/"
+            b_id = f"----bring-{uuid.uuid4()}"
+            payload = {
+                'listUuid': list_uuid,
+                'itemId': item_id,
+                'userIconItemId': icon_item_id,
+                'userSectionId': section_id or '',
+                'assignedTo': ''
+            }
 
-        try:
-            async with self.session.post(url, data=body_bytes, headers=headers) as resp:
-                if resp.status in (200, 201):
-                    _LOGGER.info("Successfully assigned detail for '%s': icon='%s', section='%s'", item_id, icon_item_id, section_id)
-                    self.details_cache[item_id.lower()] = {
-                        'itemId': item_id,
-                        'userIconItemId': icon_item_id,
-                        'userSectionId': section_id
-                    }
-                    self.details_cache[item_id] = self.details_cache[item_id.lower()]
-                    return True
-                else:
-                    _LOGGER.error("Failed to assign detail for '%s', status: %s", item_id, resp.status)
-                    return False
-        except Exception as e:
-            _LOGGER.error("Error saving detail for '%s': %s", item_id, str(e))
-            return False
+            chunks = []
+            for k, v in payload.items():
+                chunks.append(
+                    f'--{b_id}\r\n'
+                    f'Content-Disposition: form-data; name="{k}"\r\n'
+                    f'Content-Type: text/plain; charset=UTF-8\r\n\r\n'
+                    f'{v}\r\n'.encode('utf-8')
+                )
+            chunks.append(f'--{b_id}--\r\n'.encode('utf-8'))
+            body_bytes = b"".join(chunks)
+
+            headers = self._get_headers()
+            headers['Content-Type'] = f'multipart/form-data; boundary={b_id}'
+
+            try:
+                async with self.session.post(url, data=body_bytes, headers=headers) as resp:
+                    if resp.status in (200, 201):
+                        resp_data = await resp.json()
+                        detail_uuid = resp_data.get('uuid')
+                    else:
+                        _LOGGER.error("Failed to create detail for '%s', status: %s", item_id, resp.status)
+                        return False
+            except Exception as e:
+                _LOGGER.error("Error creating detail for '%s': %s", item_id, str(e))
+                return False
+
+        # Bring! backend requires PUT /usericon to reliably apply userIconItemId
+        if detail_uuid:
+            try:
+                if icon_item_id:
+                    h_icon = self._get_headers()
+                    h_icon['Content-Type'] = 'application/x-www-form-urlencoded'
+                    body_icon = {'userIconItemId': icon_item_id}
+                    url_icon = f"{API_BASE}/v2/bringlistitemdetails/{detail_uuid}/usericon"
+                    async with self.session.put(url_icon, data=body_icon, headers=h_icon) as r_icon:
+                        _LOGGER.debug("PUT usericon for '%s' -> %s, status: %s", item_id, icon_item_id, r_icon.status)
+
+                if section_id:
+                    h_sec = self._get_headers()
+                    h_sec['Content-Type'] = 'application/x-www-form-urlencoded'
+                    body_sec = {'userSectionId': section_id}
+                    url_sec = f"{API_BASE}/v2/bringlistitemdetails/{detail_uuid}/usersection"
+                    async with self.session.put(url_sec, data=body_sec, headers=h_sec) as r_sec:
+                        _LOGGER.debug("PUT usersection for '%s' -> %s, status: %s", item_id, section_id, r_sec.status)
+
+                self.details_cache[item_id.lower()] = {
+                    'uuid': detail_uuid,
+                    'itemId': item_id,
+                    'userIconItemId': icon_item_id,
+                    'userSectionId': section_id
+                }
+                self.details_cache[item_id] = self.details_cache[item_id.lower()]
+                _LOGGER.info("Successfully assigned detail for '%s': icon='%s', section='%s'", item_id, icon_item_id, section_id)
+                return True
+            except Exception as e:
+                _LOGGER.error("Error updating icon/section for '%s': %s", item_id, str(e))
+                return False
+
+        return False
 
     async def delete_item_detail(self, detail_uuid: str) -> bool:
         """Delete a custom item detail from Bring! by its UUID."""

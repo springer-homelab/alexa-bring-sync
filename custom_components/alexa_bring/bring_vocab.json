@@ -1,0 +1,2036 @@
+{
+  "schema_version": 2026090901,
+  "grocery_adjectives": [
+    "alkoholfrei",
+    "alkoholfreie",
+    "alkoholfreien",
+    "alkoholfreier",
+    "alkoholfreies",
+    "asiatische",
+    "asiatischen",
+    "asiatischer",
+    "bio",
+    "blanchiert",
+    "braune",
+    "braunen",
+    "brauner",
+    "braunes",
+    "brut",
+    "dunkle",
+    "dunklen",
+    "dunkler",
+    "dunkles",
+    "entsteint",
+    "extrafein",
+    "feine",
+    "feinen",
+    "feiner",
+    "feines",
+    "feinherb",
+    "fettarm",
+    "fettarme",
+    "fettarmen",
+    "fettarmer",
+    "fettarmes",
+    "freiland",
+    "frische",
+    "frischen",
+    "frischer",
+    "frisches",
+    "gefrorene",
+    "gefrorenen",
+    "gefrorener",
+    "gefrorenes",
+    "gehackte",
+    "gehackten",
+    "gehackter",
+    "gehacktes",
+    "gehobelt",
+    "gemahlen",
+    "gemischte",
+    "gemischten",
+    "gemischter",
+    "gemischtes",
+    "geriebene",
+    "geriebenen",
+    "geriebener",
+    "geriebenes",
+    "geräuchert",
+    "gesalzen",
+    "geschält",
+    "getrocknete",
+    "getrockneten",
+    "getrockneter",
+    "getrocknetes",
+    "glutenfrei",
+    "glutenfreie",
+    "glutenfreien",
+    "glutenfreies",
+    "griechische",
+    "griechischen",
+    "griechischer",
+    "griechisches",
+    "grobe",
+    "groben",
+    "grober",
+    "grobes",
+    "grüne",
+    "grünen",
+    "grüner",
+    "grünes",
+    "halbtrocken",
+    "helle",
+    "hellen",
+    "heller",
+    "helles",
+    "herb",
+    "italienische",
+    "italienischen",
+    "italienischer",
+    "italienisches",
+    "kaltgepresst",
+    "kaltgepresste",
+    "kaltgepressten",
+    "kaltgepresster",
+    "kaltgepresstes",
+    "kernlos",
+    "klar",
+    "koffeinfrei",
+    "koffeinfreie",
+    "koffeinfreien",
+    "koffeinfreier",
+    "koffeinfreies",
+    "laktosefrei",
+    "laktosefreie",
+    "laktosefreien",
+    "laktosefreies",
+    "lieblich",
+    "milde",
+    "milden",
+    "milder",
+    "mildes",
+    "mittelscharf",
+    "nativ",
+    "native",
+    "nativen",
+    "nativer",
+    "natives",
+    "naturtrüb",
+    "passierte",
+    "passierten",
+    "passierter",
+    "passiertes",
+    "pflanzlich",
+    "pflanzliche",
+    "pflanzlichen",
+    "pflanzlicher",
+    "pflanzliches",
+    "regional",
+    "regionale",
+    "regionalen",
+    "regionales",
+    "rote",
+    "roten",
+    "roter",
+    "rotes",
+    "saure",
+    "sauren",
+    "saurer",
+    "saures",
+    "scharfe",
+    "scharfen",
+    "scharfer",
+    "scharfes",
+    "schwarze",
+    "schwarzen",
+    "schwarzer",
+    "schwarzes",
+    "stille",
+    "stillen",
+    "stiller",
+    "stilles",
+    "süße",
+    "süßen",
+    "süßer",
+    "süßes",
+    "tiefgekühlte",
+    "tiefgekühlten",
+    "tiefgekühlter",
+    "tiefgekühltes",
+    "trocken",
+    "ungesalzen",
+    "ungeschält",
+    "vegan",
+    "vegane",
+    "veganen",
+    "veganer",
+    "veganes",
+    "vegetarisch",
+    "vegetarische",
+    "vegetarischen",
+    "vegetarischer",
+    "vegetarisches",
+    "weiße",
+    "weißen",
+    "weißer",
+    "weißes",
+    "wiener",
+    "zuckerfrei",
+    "zuckerfreie",
+    "zuckerfreien",
+    "zuckerfreier",
+    "zuckerfreies"
+  ],
+  "compound_prefixes": [
+    "alu",
+    "apfel",
+    "back",
+    "balsamico",
+    "blaubeer",
+    "brat",
+    "cashew",
+    "chili",
+    "dinkel",
+    "erdbeer",
+    "erdnuss",
+    "fenchel",
+    "fisch",
+    "frisch",
+    "frischhalte",
+    "garnelen",
+    "geflügel",
+    "gefrier",
+    "gewürz",
+    "hafer",
+    "hart",
+    "haselnuss",
+    "heidelbeer",
+    "himbeer",
+    "hähnchen",
+    "hühner",
+    "hütten",
+    "kakao",
+    "kakaopulver",
+    "kalbs",
+    "kamillen",
+    "kirsch",
+    "klo",
+    "knoblauch",
+    "koch",
+    "kokos",
+    "kräuter",
+    "küchen",
+    "lachs",
+    "lamm",
+    "mager",
+    "mais",
+    "mandel",
+    "mineral",
+    "multi",
+    "multivitamin",
+    "müll",
+    "oliven",
+    "orangen",
+    "pfefferminz",
+    "puder",
+    "puten",
+    "putz",
+    "raps",
+    "rinder",
+    "rispen",
+    "roggen",
+    "schafs",
+    "schoko",
+    "schweine",
+    "soja",
+    "sonnenblumen",
+    "spül",
+    "spülmaschinen",
+    "stauden",
+    "strauch",
+    "suppen",
+    "thunfisch",
+    "tiefkühl",
+    "tk",
+    "toiletten",
+    "trauben",
+    "trocken",
+    "truthahn",
+    "vanille",
+    "voll",
+    "vollmilch",
+    "walnuss",
+    "wasch",
+    "weich",
+    "weizen",
+    "zartbitter",
+    "ziegen",
+    "zitronen"
+  ],
+  "dependent_suffixes": [
+    "aufschnitt",
+    "beutel",
+    "filet",
+    "flocken",
+    "folie",
+    "geschnetzeltes",
+    "hackfleisch",
+    "kotelett",
+    "papier",
+    "paste",
+    "pulver",
+    "rollen",
+    "schnitzel",
+    "stäbchen",
+    "tabs"
+  ],
+  "valid_base_compounds": [
+    "alufolie",
+    "aufbackbrötchen",
+    "backpapier",
+    "backpulver",
+    "bergkäse",
+    "bockwurst",
+    "bratwurst",
+    "currypaste",
+    "currywurst",
+    "eiersalat",
+    "fencheltee",
+    "feta käse",
+    "fetakäse",
+    "fleischwurst",
+    "frisch käse",
+    "frischhaltefolie",
+    "frischkäse",
+    "fruchtjoghurt",
+    "gurkensalat",
+    "hafermilch",
+    "hartkäse",
+    "heumilch",
+    "kaffeesahne",
+    "kamillentee",
+    "kartoffelsalat",
+    "kirschtomaten",
+    "kochschinken",
+    "kokosmilch",
+    "kräuterquark",
+    "käseaufschnitt",
+    "küchenrollen",
+    "leberwurst",
+    "mandelmilch",
+    "mettwurst",
+    "müllbeutel",
+    "naturjoghurt",
+    "nudelsalat",
+    "pfefferminztee",
+    "puderzucker",
+    "roggenbrot",
+    "salatgurke",
+    "salatgurken",
+    "sauresahne",
+    "schlagsahne",
+    "schmelzkäse",
+    "sojamilch",
+    "speisequark",
+    "staudensellerie",
+    "teewurst",
+    "thunfischsalat",
+    "toastbrot",
+    "toilettenpapier",
+    "tomatenmark",
+    "vanillezucker",
+    "vollkornbrot",
+    "vollmilch",
+    "weichkäse",
+    "weißbrot",
+    "wurstaufschnitt"
+  ],
+  "foreign_terms": [
+    "balsamico essig",
+    "barbecue sauce",
+    "basmati reis",
+    "bbq sauce",
+    "ben & jerrys",
+    "ben and jerrys",
+    "blend a med",
+    "blend-a-med",
+    "chai latte",
+    "chicken nuggets",
+    "chicken wings",
+    "club mate",
+    "coca cola",
+    "coca-cola",
+    "coke zero",
+    "cold brew",
+    "coppenrath & wiese",
+    "coppenrath und wiese",
+    "cream cheese",
+    "creme fraiche",
+    "crème fraîche",
+    "curry paste",
+    "dr oetker",
+    "dr. oetker",
+    "ferrero rocher",
+    "french dressing",
+    "fritz kola",
+    "fritz limo",
+    "fritz-kola",
+    "funny frisch",
+    "funny-frisch",
+    "fuze tea",
+    "garam masala",
+    "ginger ale",
+    "grana padano",
+    "gustavo gusto",
+    "haagen dazs",
+    "head & shoulders",
+    "head and shoulders",
+    "hohes c",
+    "hot dog",
+    "iberico schinken",
+    "ice tea",
+    "jasmin reis",
+    "kinder bueno",
+    "kinder country",
+    "kinder joy",
+    "kinder maxi king",
+    "kinder pingui",
+    "kinder riegel",
+    "maple syrup",
+    "mie nudeln",
+    "milch schnitte",
+    "mini babybel",
+    "mio mio",
+    "mio mio mate",
+    "mon cheri",
+    "mon chéri",
+    "monster energy",
+    "nacho chips",
+    "oral b",
+    "oral-b",
+    "oro di parma",
+    "parmigiano reggiano",
+    "paulaner spezi",
+    "peanut butter",
+    "pecorino romano",
+    "pepsi max",
+    "pesto genovese",
+    "pesto rosso",
+    "pollo fino",
+    "prosciutto di parma",
+    "pulled pork",
+    "ramen nudeln",
+    "red bull",
+    "ritter sport",
+    "salsa dip",
+    "salsa verde",
+    "san pellegrino",
+    "serrano schinken",
+    "sour cream",
+    "sriracha sauce",
+    "sushi reis",
+    "sweet chili",
+    "sweet chili sauce",
+    "sweet sour",
+    "taco shells",
+    "teriyaki sauce",
+    "tikka masala",
+    "tonic water",
+    "tortilla chips",
+    "true fruits",
+    "udon nudeln",
+    "yogi tea"
+  ],
+  "standalone_products": {
+    "coca cola zero": "Coca-Cola Zero",
+    "coca-cola zero": "Coca-Cola Zero",
+    "coke zero": "Coke Zero",
+    "pepsi max": "Pepsi Max",
+    "paulaner spezi": "Paulaner Spezi",
+    "red bull": "Red Bull",
+    "monster energy": "Monster Energy",
+    "fritz kola": "Fritz-Kola",
+    "fritz-kola": "Fritz-Kola",
+    "club mate": "Club-Mate",
+    "mio mio mate": "Mio Mio Mate",
+    "kinder bueno": "Kinder Bueno",
+    "kinder riegel": "Kinder Riegel",
+    "kinder country": "Kinder Country",
+    "kinder pingui": "Kinder Pingui",
+    "kinder maxi king": "Kinder Maxi King",
+    "kinder joy": "Kinder Joy",
+    "kinder schokolade": "Kinder Schokolade",
+    "ferrero rocher": "Ferrero Rocher",
+    "mon cheri": "Mon Chéri",
+    "mon chéri": "Mon Chéri",
+    "ritter sport": "Ritter Sport",
+    "funny frisch": "Funny-Frisch",
+    "funny-frisch": "Funny-Frisch",
+    "mini babybel": "Mini Babybel"
+  },
+  "brand_map": {
+    "coca cola": "Coca-Cola",
+    "coca-cola": "Coca-Cola",
+    "coke zero": "Coke Zero",
+    "coca cola zero": "Coca-Cola Zero",
+    "pepsi max": "Pepsi Max",
+    "pepsi": "Pepsi",
+    "fanta": "Fanta",
+    "sprite": "Sprite",
+    "mezzo mix": "Mezzo Mix",
+    "schwip schwap": "Schwip Schwap",
+    "paulaner spezi": "Paulaner Spezi",
+    "spezi": "Spezi",
+    "bionade": "Bionade",
+    "fritz kola": "Fritz-Kola",
+    "fritz-kola": "Fritz-Kola",
+    "fritz limo": "Fritz Limo",
+    "club mate": "Club-Mate",
+    "mio mio": "Mio Mio",
+    "mio mio mate": "Mio Mio Mate",
+    "red bull": "Red Bull",
+    "monster energy": "Monster Energy",
+    "monster": "Monster",
+    "rockstar": "Rockstar",
+    "effect": "Effect",
+    "fuze tea": "Fuze Tea",
+    "lipton": "Lipton",
+    "arizona": "AriZona",
+    "gerolsteiner": "Gerolsteiner",
+    "volvic": "Volvic",
+    "vittel": "Vittel",
+    "evian": "Evian",
+    "san pellegrino": "San Pellegrino",
+    "adelholzener": "Adelholzener",
+    "rhönsprudel": "RhönSprudel",
+    "apollinaris": "Apollinaris",
+    "black forest": "Black Forest",
+    "hohes c": "Hohes C",
+    "granini": "Granini",
+    "valensina": "Valensina",
+    "pfanner": "Pfanner",
+    "amecke": "Amecke",
+    "innocent": "Innocent",
+    "true fruits": "True Fruits",
+    "rauch": "Rauch",
+    "krombacher": "Krombacher",
+    "bitburger": "Bitburger",
+    "warsteiner": "Warsteiner",
+    "becks": "Beck's",
+    "beck's": "Beck's",
+    "paulaner": "Paulaner",
+    "erdinger": "Erdinger",
+    "franziskaner": "Franziskaner",
+    "augustiner": "Augustiner",
+    "tegernseer": "Tegernseer",
+    "rothaus": "Rothaus",
+    "heineken": "Heineken",
+    "corona": "Corona",
+    "desperados": "Desperados",
+    "astra": "Astra",
+    "jever": "Jever",
+    "veltins": "Veltins",
+    "hasseröder": "Hasseröder",
+    "oettinger": "Oettinger",
+    "schöfferhofer": "Schöfferhofer",
+    "guinness": "Guinness",
+    "flensburger": "Flensburger",
+    "tchibo": "Tchibo",
+    "jacobs": "Jacobs",
+    "dallmayr": "Dallmayr",
+    "lavazza": "Lavazza",
+    "segafredo": "Segafredo",
+    "melitta": "Melitta",
+    "nespresso": "Nespresso",
+    "senseo": "Senseo",
+    "dolce gusto": "Dolce Gusto",
+    "teekanne": "Teekanne",
+    "messmer": "Meßmer",
+    "meßmer": "Meßmer",
+    "yogi tea": "Yogi Tea",
+    "kaba": "Kaba",
+    "nesquik": "Nesquik",
+    "ovomaltine": "Ovomaltine",
+    "oatly": "Oatly",
+    "alpro": "Alpro",
+    "bärenmarke": "Bärenmarke",
+    "weihenstephan": "Weihenstephan",
+    "landliebe": "Landliebe",
+    "müllermilch": "Müllermilch",
+    "gustavo gusto": "Gustavo Gusto",
+    "gusto gustavo": "Gustavo Gusto",
+    "dr oetker": "Dr. Oetker",
+    "dr. oetker": "Dr. Oetker",
+    "doktor oetker": "Dr. Oetker",
+    "wagner": "Wagner",
+    "original wagner": "Original Wagner",
+    "frosta": "Frosta",
+    "iglo": "Iglo",
+    "mccain": "McCain",
+    "coppenrath & wiese": "Coppenrath & Wiese",
+    "coppenrath und wiese": "Coppenrath & Wiese",
+    "ben and jerrys": "Ben & Jerry's",
+    "ben und jerrys": "Ben & Jerry's",
+    "ben & jerrys": "Ben & Jerry's",
+    "haagen dazs": "Häagen-Dazs",
+    "häagen dazs": "Häagen-Dazs",
+    "magnum": "Magnum",
+    "cornetto": "Cornetto",
+    "langnese": "Langnese",
+    "ritter sport": "Ritter Sport",
+    "milka": "Milka",
+    "lindt": "Lindt",
+    "ferrero rocher": "Ferrero Rocher",
+    "mon cheri": "Mon Chéri",
+    "mon chéri": "Mon Chéri",
+    "kinder bueno": "Kinder Bueno",
+    "kinder riegel": "Kinder Riegel",
+    "kinder country": "Kinder Country",
+    "kinder pingui": "Kinder Pingui",
+    "kinder maxi king": "Kinder Maxi King",
+    "kinder schokolade": "Kinder Schokolade",
+    "kinder joy": "Kinder Joy",
+    "raffaello": "Raffaello",
+    "giotto": "Giotto",
+    "giottos": "Giotto",
+    "nutella": "Nutella",
+    "duplo": "Duplo",
+    "hanuta": "Hanuta",
+    "toffifee": "Toffifee",
+    "knoppers": "Knoppers",
+    "haribo": "Haribo",
+    "katjes": "Katjes",
+    "trolli": "Trolli",
+    "nimm 2": "Nimm 2",
+    "chio": "Chio",
+    "funny frisch": "Funny-Frisch",
+    "funny-frisch": "Funny-Frisch",
+    "pringles": "Pringles",
+    "lorenz": "Lorenz",
+    "ültje": "Ültje",
+    "ueltje": "Ültje",
+    "leibniz": "Leibniz",
+    "bahlsen": "Bahlsen",
+    "prinzenrolle": "Prinzenrolle",
+    "prinzen rolle": "Prinzenrolle",
+    "oreo": "Oreo",
+    "kitkat": "KitKat",
+    "kit kat": "KitKat",
+    "twix": "Twix",
+    "snickers": "Snickers",
+    "mars": "Mars",
+    "bounty": "Bounty",
+    "milky way": "Milky Way",
+    "m&ms": "M&Ms",
+    "m&m": "M&Ms",
+    "milch schnitte": "Milchschnitte",
+    "milchschnitte": "Milchschnitte",
+    "philadelphia": "Philadelphia",
+    "almette": "Almette",
+    "miree": "Miree",
+    "bresso": "Bresso",
+    "exquisa": "Exquisa",
+    "brunch": "Brunch",
+    "kerrygold": "Kerrygold",
+    "rama": "Rama",
+    "becel": "Becel",
+    "meggle": "Meggle",
+    "lätta": "Lätta",
+    "laetta": "Lätta",
+    "leerdammer": "Leerdammer",
+    "babybel": "Babybel",
+    "mini babybel": "Mini Babybel",
+    "kiri": "Kiri",
+    "zott": "Zott",
+    "zottarella": "Zottarella",
+    "monte": "Monte",
+    "ehrmann": "Ehrmann",
+    "grand dessert": "Grand Dessert",
+    "danone": "Danone",
+    "activia": "Activia",
+    "actimel": "Actimel",
+    "fruchtzwerge": "Fruchtzwerge",
+    "froop": "Froop",
+    "barilla": "Barilla",
+    "de cecco": "De Cecco",
+    "buitoni": "Buitoni",
+    "miracoli": "Mirácoli",
+    "mirácoli": "Mirácoli",
+    "maggi": "Maggi",
+    "knorr": "Knorr",
+    "thomy": "Thomy",
+    "heinz": "Heinz",
+    "kraft": "Kraft",
+    "kühne": "Kühne",
+    "hengstenberg": "Hengstenberg",
+    "bonduelle": "Bonduelle",
+    "erasco": "Erasco",
+    "birkel": "Birkel",
+    "mutti": "Mutti",
+    "oro di parma": "Oro di Parma",
+    "saupiquet": "Saupiquet",
+    "appel": "Appel",
+    "tempo": "Tempo",
+    "zewa": "Zewa",
+    "hakle": "Hakle",
+    "ariel": "Ariel",
+    "persil": "Persil",
+    "spee": "Spee",
+    "lenor": "Lenor",
+    "perwoll": "Perwoll",
+    "frosch": "Frosch",
+    "pril": "Pril",
+    "fairy": "Fairy",
+    "somat": "Somat",
+    "finish": "Finish",
+    "calgon": "Calgon",
+    "meister proper": "Meister Proper",
+    "bref": "Bref",
+    "cillit bang": "Cillit Bang",
+    "domestos": "Domestos",
+    "viss": "Viss",
+    "sagrotan": "Sagrotan",
+    "nivea": "Nivea",
+    "dove": "Dove",
+    "palmolive": "Palmolive",
+    "garnier": "Garnier",
+    "head & shoulders": "Head & Shoulders",
+    "head and shoulders": "Head & Shoulders",
+    "schauma": "Schauma",
+    "colgate": "Colgate",
+    "blend-a-med": "Blend-a-med",
+    "blend a med": "Blend-a-med",
+    "sensodyne": "Sensodyne",
+    "elmex": "Elmex",
+    "aronal": "Aronal",
+    "oral-b": "Oral-B",
+    "oral b": "Oral-B",
+    "gillette": "Gillette",
+    "wilkinson": "Wilkinson",
+    "pampers": "Pampers",
+    "gösser": "Gösser",
+    "chiemseer": "Chiemseer",
+    "bayreuther": "Bayreuther",
+    "stiegl": "Stiegl",
+    "dr pepper": "Dr Pepper",
+    "dr. pepper": "Dr Pepper",
+    "almdudler": "Almdudler",
+    "holy energy": "Holy Energy",
+    "kong strong": "Kong Strong",
+    "yfood": "Yfood",
+    "vly": "Vly",
+    "beyond meat": "Beyond Meat",
+    "likemeat": "LikeMeat",
+    "greenforce": "Greenforce",
+    "rügenwalder": "Rügenwalder",
+    "ruegenwalder": "Rügenwalder",
+    "merci": "Merci",
+    "skittles": "Skittles",
+    "maltesers": "Maltesers",
+    "celebrations": "Celebrations",
+    "doritos": "Doritos",
+    "lays": "Lay's",
+    "pom-bär": "Pom-Bär",
+    "pombär": "Pom-Bär",
+    "crunchips": "Crunchips",
+    "gut & günstig": "Gut & Günstig",
+    "gut und günstig": "Gut & Günstig",
+    "k-classic": "K-Classic",
+    "milbona": "Milbona",
+    "dmbio": "dmBio",
+    "balea": "Balea",
+    "denkmit": "Denkmit",
+    "domol": "Domol",
+    "alesto": "Alesto",
+    "ja!": "ja!"
+  },
+  "unambiguous_brand_categories": {
+    "augustiner": [
+      "Bier",
+      "Augustiner"
+    ],
+    "krombacher": [
+      "Bier",
+      "Krombacher"
+    ],
+    "bitburger": [
+      "Bier",
+      "Bitburger"
+    ],
+    "warsteiner": [
+      "Bier",
+      "Warsteiner"
+    ],
+    "becks": [
+      "Bier",
+      "Beck's"
+    ],
+    "beck's": [
+      "Bier",
+      "Beck's"
+    ],
+    "erdinger": [
+      "Bier",
+      "Erdinger"
+    ],
+    "franziskaner": [
+      "Bier",
+      "Franziskaner"
+    ],
+    "tegernseer": [
+      "Bier",
+      "Tegernseer"
+    ],
+    "rothaus": [
+      "Bier",
+      "Rothaus"
+    ],
+    "heineken": [
+      "Bier",
+      "Heineken"
+    ],
+    "corona": [
+      "Bier",
+      "Corona"
+    ],
+    "desperados": [
+      "Bier",
+      "Desperados"
+    ],
+    "astra": [
+      "Bier",
+      "Astra"
+    ],
+    "jever": [
+      "Bier",
+      "Jever"
+    ],
+    "veltins": [
+      "Bier",
+      "Veltins"
+    ],
+    "hasseröder": [
+      "Bier",
+      "Hasseröder"
+    ],
+    "oettinger": [
+      "Bier",
+      "Oettinger"
+    ],
+    "schöfferhofer": [
+      "Bier",
+      "Schöfferhofer"
+    ],
+    "flensburger": [
+      "Bier",
+      "Flensburger"
+    ],
+    "guinness": [
+      "Bier",
+      "Guinness"
+    ],
+    "gerolsteiner": [
+      "Mineralwasser",
+      "Gerolsteiner"
+    ],
+    "volvic": [
+      "Wasser",
+      "Volvic"
+    ],
+    "vittel": [
+      "Wasser",
+      "Vittel"
+    ],
+    "evian": [
+      "Wasser",
+      "Evian"
+    ],
+    "san pellegrino": [
+      "Mineralwasser",
+      "San Pellegrino"
+    ],
+    "adelholzener": [
+      "Mineralwasser",
+      "Adelholzener"
+    ],
+    "rhönsprudel": [
+      "Mineralwasser",
+      "RhönSprudel"
+    ],
+    "apollinaris": [
+      "Mineralwasser",
+      "Apollinaris"
+    ],
+    "black forest": [
+      "Wasser",
+      "Black Forest"
+    ],
+    "coca cola": [
+      "Cola",
+      "Coca-Cola"
+    ],
+    "coca-cola": [
+      "Cola",
+      "Coca-Cola"
+    ],
+    "coke zero": [
+      "Cola",
+      "Coke Zero"
+    ],
+    "coca cola zero": [
+      "Cola",
+      "Coca-Cola Zero"
+    ],
+    "pepsi": [
+      "Cola",
+      "Pepsi"
+    ],
+    "pepsi max": [
+      "Cola",
+      "Pepsi Max"
+    ],
+    "fanta": [
+      "Limonade",
+      "Fanta"
+    ],
+    "sprite": [
+      "Limonade",
+      "Sprite"
+    ],
+    "mezzo mix": [
+      "Spezi",
+      "Mezzo Mix"
+    ],
+    "schwip schwap": [
+      "Spezi",
+      "Schwip Schwap"
+    ],
+    "paulaner spezi": [
+      "Spezi",
+      "Paulaner Spezi"
+    ],
+    "bionade": [
+      "Limonade",
+      "Bionade"
+    ],
+    "fritz kola": [
+      "Cola",
+      "Fritz-Kola"
+    ],
+    "fritz-kola": [
+      "Cola",
+      "Fritz-Kola"
+    ],
+    "fritz limo": [
+      "Limonade",
+      "Fritz Limo"
+    ],
+    "club mate": [
+      "Eistee",
+      "Club-Mate"
+    ],
+    "mio mio mate": [
+      "Eistee",
+      "Mio Mio Mate"
+    ],
+    "red bull": [
+      "Energy Drink",
+      "Red Bull"
+    ],
+    "monster energy": [
+      "Energy Drink",
+      "Monster Energy"
+    ],
+    "monster": [
+      "Energy Drink",
+      "Monster"
+    ],
+    "rockstar": [
+      "Energy Drink",
+      "Rockstar"
+    ],
+    "effect": [
+      "Energy Drink",
+      "Effect"
+    ],
+    "hohes c": [
+      "Saft",
+      "Hohes C"
+    ],
+    "granini": [
+      "Saft",
+      "Granini"
+    ],
+    "valensina": [
+      "Saft",
+      "Valensina"
+    ],
+    "amecke": [
+      "Saft",
+      "Amecke"
+    ],
+    "innocent": [
+      "Smoothie",
+      "Innocent"
+    ],
+    "true fruits": [
+      "Smoothie",
+      "True Fruits"
+    ],
+    "lavazza": [
+      "Kaffee",
+      "Lavazza"
+    ],
+    "dallmayr": [
+      "Kaffee",
+      "Dallmayr"
+    ],
+    "melitta": [
+      "Kaffee",
+      "Melitta"
+    ],
+    "tchibo": [
+      "Kaffee",
+      "Tchibo"
+    ],
+    "segafredo": [
+      "Kaffee",
+      "Segafredo"
+    ],
+    "nespresso": [
+      "Kaffeekapseln",
+      "Nespresso"
+    ],
+    "senseo": [
+      "Kaffeepads",
+      "Senseo"
+    ],
+    "dolce gusto": [
+      "Kaffeekapseln",
+      "Dolce Gusto"
+    ],
+    "teekanne": [
+      "Tee",
+      "Teekanne"
+    ],
+    "messmer": [
+      "Tee",
+      "Meßmer"
+    ],
+    "meßmer": [
+      "Tee",
+      "Meßmer"
+    ],
+    "yogi tea": [
+      "Tee",
+      "Yogi Tea"
+    ],
+    "oatly": [
+      "Hafermilch",
+      "Oatly"
+    ],
+    "ritter sport": [
+      "Schokolade",
+      "Ritter Sport"
+    ],
+    "milka": [
+      "Schokolade",
+      "Milka"
+    ],
+    "lindt": [
+      "Schokolade",
+      "Lindt"
+    ],
+    "ferrero rocher": [
+      "Pralinen",
+      "Ferrero Rocher"
+    ],
+    "mon cheri": [
+      "Pralinen",
+      "Mon Chéri"
+    ],
+    "mon chéri": [
+      "Pralinen",
+      "Mon Chéri"
+    ],
+    "kinder bueno": [
+      "Schokoriegel",
+      "Kinder Bueno"
+    ],
+    "kinder riegel": [
+      "Schokoriegel",
+      "Kinder Riegel"
+    ],
+    "kinder country": [
+      "Schokoriegel",
+      "Kinder Country"
+    ],
+    "kinder pingui": [
+      "Milchschnitte",
+      "Kinder Pingui"
+    ],
+    "kinder maxi king": [
+      "Milchschnitte",
+      "Kinder Maxi King"
+    ],
+    "kinder schokolade": [
+      "Schokolade",
+      "Kinder Schokolade"
+    ],
+    "raffaello": [
+      "Pralinen",
+      "Raffaello"
+    ],
+    "giotto": [
+      "Pralinen",
+      "Giotto"
+    ],
+    "nutella": [
+      "Nutella",
+      ""
+    ],
+    "duplo": [
+      "Schokoriegel",
+      "Duplo"
+    ],
+    "hanuta": [
+      "Waffeln",
+      "Hanuta"
+    ],
+    "toffifee": [
+      "Pralinen",
+      "Toffifee"
+    ],
+    "knoppers": [
+      "Waffeln",
+      "Knoppers"
+    ],
+    "haribo": [
+      "Gummibärchen",
+      "Haribo"
+    ],
+    "katjes": [
+      "Gummibärchen",
+      "Katjes"
+    ],
+    "trolli": [
+      "Gummibärchen",
+      "Trolli"
+    ],
+    "nimm 2": [
+      "Bonbons",
+      "Nimm 2"
+    ],
+    "pringles": [
+      "Chips",
+      "Pringles"
+    ],
+    "funny frisch": [
+      "Chips",
+      "Funny-Frisch"
+    ],
+    "funny-frisch": [
+      "Chips",
+      "Funny-Frisch"
+    ],
+    "chio": [
+      "Chips",
+      "Chio"
+    ],
+    "prinzenrolle": [
+      "Kekse",
+      "Prinzenrolle"
+    ],
+    "oreo": [
+      "Kekse",
+      "Oreo"
+    ],
+    "kitkat": [
+      "Schokoriegel",
+      "KitKat"
+    ],
+    "twix": [
+      "Schokoriegel",
+      "Twix"
+    ],
+    "snickers": [
+      "Schokoriegel",
+      "Snickers"
+    ],
+    "mars": [
+      "Schokoriegel",
+      "Mars"
+    ],
+    "bounty": [
+      "Schokoriegel",
+      "Bounty"
+    ],
+    "m&ms": [
+      "Schokolinsen",
+      "M&Ms"
+    ],
+    "tempo": [
+      "Taschentücher",
+      "Tempo"
+    ],
+    "zewa": [
+      "Küchenrollen",
+      "Zewa"
+    ],
+    "hakle": [
+      "Toilettenpapier",
+      "Hakle"
+    ],
+    "pampers": [
+      "Windeln",
+      "Pampers"
+    ],
+    "persil": [
+      "Waschmittel",
+      "Persil"
+    ],
+    "ariel": [
+      "Waschmittel",
+      "Ariel"
+    ],
+    "spee": [
+      "Waschmittel",
+      "Spee"
+    ],
+    "perwoll": [
+      "Waschmittel",
+      "Perwoll"
+    ],
+    "lenor": [
+      "Weichspüler",
+      "Lenor"
+    ],
+    "pril": [
+      "Spülmittel",
+      "Pril"
+    ],
+    "fairy": [
+      "Spülmittel",
+      "Fairy"
+    ],
+    "somat": [
+      "Spülmaschinentabs",
+      "Somat"
+    ],
+    "finish": [
+      "Spülmaschinentabs",
+      "Finish"
+    ],
+    "calgon": [
+      "Wasserenthärter",
+      "Calgon"
+    ],
+    "meister proper": [
+      "Allzweckreiniger",
+      "Meister Proper"
+    ],
+    "sagrotan": [
+      "Desinfektionsmittel",
+      "Sagrotan"
+    ],
+    "head & shoulders": [
+      "Shampoo",
+      "Head & Shoulders"
+    ],
+    "schauma": [
+      "Shampoo",
+      "Schauma"
+    ],
+    "colgate": [
+      "Zahnpasta",
+      "Colgate"
+    ],
+    "blend-a-med": [
+      "Zahnpasta",
+      "Blend-a-med"
+    ],
+    "sensodyne": [
+      "Zahnpasta",
+      "Sensodyne"
+    ],
+    "elmex": [
+      "Zahnpasta",
+      "Elmex"
+    ],
+    "gillette": [
+      "Rasierklingen",
+      "Gillette"
+    ],
+    "gösser": [
+      "Bier",
+      "Gösser Radler"
+    ],
+    "gösser radler": [
+      "Bier",
+      "Gösser Radler"
+    ],
+    "chiemseer": [
+      "Bier",
+      "Chiemseer"
+    ],
+    "bayreuther": [
+      "Bier",
+      "Bayreuther"
+    ],
+    "stiegl": [
+      "Bier",
+      "Stiegl"
+    ],
+    "kellerbier": [
+      "Bier",
+      "Kellerbier"
+    ],
+    "radler": [
+      "Bier",
+      "Radler"
+    ],
+    "dr pepper": [
+      "Cola",
+      "Dr Pepper"
+    ],
+    "dr. pepper": [
+      "Cola",
+      "Dr Pepper"
+    ],
+    "almdudler": [
+      "Limonade",
+      "Almdudler"
+    ],
+    "reign": [
+      "Energy Drink",
+      "Reign"
+    ],
+    "kong strong": [
+      "Energy Drink",
+      "Kong Strong"
+    ],
+    "holy energy": [
+      "Energy Drink",
+      "Holy Energy"
+    ],
+    "yfood": [
+      "Milch",
+      "Yfood"
+    ],
+    "alpro": [
+      "Hafermilch",
+      "Alpro"
+    ],
+    "vly": [
+      "Hafermilch",
+      "Vly"
+    ],
+    "beyond meat": [
+      "Fleisch",
+      "Beyond Meat"
+    ],
+    "likemeat": [
+      "Fleisch",
+      "LikeMeat"
+    ],
+    "greenforce": [
+      "Fleisch",
+      "Greenforce"
+    ],
+    "rügenwalder": [
+      "Wurst",
+      "Rügenwalder"
+    ],
+    "ruegenwalder": [
+      "Wurst",
+      "Rügenwalder"
+    ],
+    "merci": [
+      "Schokolade",
+      "Merci"
+    ],
+    "werthers echte": [
+      "Bonbons",
+      "Werther's Original"
+    ],
+    "werther's original": [
+      "Bonbons",
+      "Werther's Original"
+    ],
+    "skittles": [
+      "Bonbons",
+      "Skittles"
+    ],
+    "maltesers": [
+      "Schokolade",
+      "Maltesers"
+    ],
+    "celebrations": [
+      "Pralinen",
+      "Celebrations"
+    ],
+    "doritos": [
+      "Chips",
+      "Doritos"
+    ],
+    "lays": [
+      "Chips",
+      "Lay's"
+    ],
+    "lay's": [
+      "Chips",
+      "Lay's"
+    ],
+    "pom-bär": [
+      "Chips",
+      "Pom-Bär"
+    ],
+    "pombär": [
+      "Chips",
+      "Pom-Bär"
+    ],
+    "crunchips": [
+      "Chips",
+      "Crunchips"
+    ],
+    "frosch": [
+      "Spülmittel",
+      "Frosch"
+    ],
+    "denkmit": [
+      "Reinigungsmittel",
+      "Denkmit"
+    ],
+    "domol": [
+      "Reinigungsmittel",
+      "Domol"
+    ]
+  },
+  "bring_canonical_synonyms": {
+    "geriebener käse": [
+      "Käse",
+      "gerieben"
+    ],
+    "geriebener kase": [
+      "Käse",
+      "gerieben"
+    ],
+    "käse gerieben": [
+      "Käse",
+      "gerieben"
+    ],
+    "kase gerieben": [
+      "Käse",
+      "gerieben"
+    ],
+    "streukäse": [
+      "Käse",
+      "gerieben"
+    ],
+    "gratinkäse": [
+      "Käse",
+      "gerieben"
+    ],
+    "geriebener gouda": [
+      "Käse",
+      "Gouda gerieben"
+    ],
+    "geriebener mozzarella": [
+      "Mozzarella",
+      "gerieben"
+    ],
+    "geriebener parmesan": [
+      "Parmesan",
+      "gerieben"
+    ],
+    "toastbrot": [
+      "Toast",
+      ""
+    ],
+    "spülmaschinentabs": [
+      "Geschirrtabs",
+      ""
+    ],
+    "geschirrspültabs": [
+      "Geschirrtabs",
+      ""
+    ],
+    "müllbeutel": [
+      "Müllsäcke",
+      ""
+    ],
+    "mülltüten": [
+      "Müllsäcke",
+      ""
+    ],
+    "paniermehl": [
+      "Semmelbrösel",
+      ""
+    ],
+    "gehackte tomaten": [
+      "Dosentomaten",
+      ""
+    ],
+    "stückige tomaten": [
+      "Dosentomaten",
+      ""
+    ],
+    "pelati": [
+      "Dosentomaten",
+      ""
+    ],
+    "schlagsahne": [
+      "Sahne",
+      ""
+    ],
+    "schmand": [
+      "Sauerrahm",
+      ""
+    ],
+    "semmeln": [
+      "Brötchen",
+      ""
+    ],
+    "semmel": [
+      "Brötchen",
+      ""
+    ],
+    "schrippen": [
+      "Brötchen",
+      ""
+    ],
+    "schrippe": [
+      "Brötchen",
+      ""
+    ],
+    "wecken": [
+      "Brötchen",
+      ""
+    ],
+    "rundstücke": [
+      "Brötchen",
+      ""
+    ],
+    "topfen": [
+      "Quark",
+      ""
+    ],
+    "magerquark": [
+      "Quark",
+      "Mager"
+    ],
+    "speisequark": [
+      "Quark",
+      ""
+    ],
+    "kräuterquark": [
+      "Quark",
+      "Kräuter"
+    ],
+    "schlagobers": [
+      "Sahne",
+      ""
+    ],
+    "obers": [
+      "Sahne",
+      ""
+    ],
+    "haferdrink": [
+      "Hafermilch",
+      ""
+    ],
+    "sojadrink": [
+      "Sojamilch",
+      ""
+    ],
+    "mandeldrink": [
+      "Mandelmilch",
+      ""
+    ],
+    "reisdrink": [
+      "Reismilch",
+      ""
+    ],
+    "kokosdrink": [
+      "Kokosmilch",
+      ""
+    ],
+    "faschiertes": [
+      "Hackfleisch",
+      ""
+    ],
+    "gehacktes": [
+      "Hackfleisch",
+      ""
+    ],
+    "karfiol": [
+      "Blumenkohl",
+      ""
+    ],
+    "paradeiser": [
+      "Tomaten",
+      ""
+    ],
+    "kukuruz": [
+      "Mais",
+      ""
+    ],
+    "erdäpfel": [
+      "Kartoffeln",
+      ""
+    ],
+    "erdaepfel": [
+      "Kartoffeln",
+      ""
+    ],
+    "vogerlsalat": [
+      "Feldsalat",
+      ""
+    ],
+    "möhren": [
+      "Karotten",
+      ""
+    ],
+    "moehren": [
+      "Karotten",
+      ""
+    ],
+    "mohrrüben": [
+      "Karotten",
+      ""
+    ],
+    "gelbe rüben": [
+      "Karotten",
+      ""
+    ],
+    "blaukraut": [
+      "Rotkohl",
+      ""
+    ],
+    "rotkraut": [
+      "Rotkohl",
+      ""
+    ],
+    "champignons": [
+      "Pilze",
+      "Champignons"
+    ],
+    "braune champignons": [
+      "Pilze",
+      "Champignons braun"
+    ],
+    "sprudelwasser": [
+      "Mineralwasser",
+      "Sprudel"
+    ],
+    "stilles wasser": [
+      "Wasser",
+      "still"
+    ],
+    "sprudel": [
+      "Mineralwasser",
+      ""
+    ],
+    "mineralwasser": [
+      "Wasser",
+      "mit Kohlensäure"
+    ],
+    "klopapier": [
+      "Toilettenpapier",
+      ""
+    ],
+    "kloopapier": [
+      "Toilettenpapier",
+      ""
+    ],
+    "wc papier": [
+      "Toilettenpapier",
+      ""
+    ],
+    "wc-papier": [
+      "Toilettenpapier",
+      ""
+    ],
+    "küchenrolle": [
+      "Küchenrollen",
+      ""
+    ],
+    "küchentücher": [
+      "Küchenrollen",
+      ""
+    ],
+    "kuechenrolle": [
+      "Küchenrollen",
+      ""
+    ],
+    "haushaltsrolle": [
+      "Küchenrollen",
+      ""
+    ],
+    "haushaltstücher": [
+      "Küchenrollen",
+      ""
+    ],
+    "taschentücher": [
+      "Taschentücher",
+      ""
+    ],
+    "taschentuecher": [
+      "Taschentücher",
+      ""
+    ],
+    "papiertaschentücher": [
+      "Taschentücher",
+      ""
+    ],
+    "spülmittel": [
+      "Spülmittel",
+      ""
+    ],
+    "spüli": [
+      "Spülmittel",
+      ""
+    ],
+    "geschirrspülmittel": [
+      "Spülmittel",
+      ""
+    ],
+    "spülitabs": [
+      "Geschirrtabs",
+      ""
+    ],
+    "spuelmaschinentabs": [
+      "Geschirrtabs",
+      ""
+    ],
+    "klarspüler": [
+      "Klarspüler",
+      ""
+    ],
+    "spülmaschinensalz": [
+      "Regeneriersalz",
+      ""
+    ],
+    "regeneriersalz": [
+      "Regeneriersalz",
+      ""
+    ],
+    "alufolie": [
+      "Alufolie",
+      ""
+    ],
+    "frischhaltefolie": [
+      "Frischhaltefolie",
+      ""
+    ],
+    "backpapier": [
+      "Backpapier",
+      ""
+    ],
+    "backin": [
+      "Backpulver",
+      ""
+    ],
+    "vanillin": [
+      "Vanillezucker",
+      ""
+    ],
+    "speisestärke": [
+      "Stärke",
+      ""
+    ],
+    "mondamin": [
+      "Stärke",
+      ""
+    ],
+    "puderzucker": [
+      "Puderzucker",
+      ""
+    ],
+    "staubzucker": [
+      "Puderzucker",
+      ""
+    ]
+  },
+  "cat_head_nouns": {
+    "kekse": "Kekse",
+    "keks": "Kekse",
+    "cookies": "Kekse",
+    "cookie": "Kekse",
+    "joghurt": "Joghurt",
+    "joghurts": "Joghurt",
+    "milch": "Milch",
+    "butter": "Butter",
+    "brot": "Brot",
+    "brote": "Brot",
+    "brötchen": "Brötchen",
+    "broetchen": "Brötchen",
+    "semmeln": "Brötchen",
+    "wecken": "Brötchen",
+    "mehl": "Mehl",
+    "nudeln": "Nudeln",
+    "spaghetti": "Spaghetti",
+    "penne": "Penne",
+    "käse": "Käse",
+    "kase": "Käse",
+    "schokolade": "Schokolade",
+    "chips": "Pommes Chips",
+    "saft": "Saft",
+    "säfte": "Saft",
+    "saefte": "Saft",
+    "tee": "Tee",
+    "tees": "Tee",
+    "öl": "Öl",
+    "oel": "Öl",
+    "speiseöl": "Öl",
+    "speiseoel": "Öl",
+    "marmelade": "Konfitüre",
+    "konfitüre": "Konfitüre",
+    "konfituere": "Konfitüre",
+    "müsli": "Müesli",
+    "muesli": "Müesli",
+    "essig": "Essig",
+    "senf": "Senf",
+    "ketchup": "Ketchup",
+    "quark": "Quark",
+    "sahne": "Rahm",
+    "schlagsahne": "Rahm",
+    "reis": "Reis",
+    "fleisch": "Fleisch",
+    "wurst": "Wurst",
+    "würstchen": "Wurst",
+    "wuerstchen": "Wurst",
+    "schinken": "Schinken",
+    "aufschnitt": "Aufschnitt",
+    "brezel": "Brezeln",
+    "brezeln": "Brezeln",
+    "geschnetzeltes": "Rindsgeschnetzeltes",
+    "geschnetzelte": "Rindsgeschnetzeltes",
+    "suppe": "Suppe",
+    "suppen": "Suppe",
+    "backerbsen": "Suppe",
+    "croutons": "Suppe",
+    "maultaschen": "Nudeln",
+    "taschen": "Nudeln",
+    "sauce": "Pasta Sauce",
+    "soße": "Pasta Sauce",
+    "sosse": "Pasta Sauce",
+    "tomatensoße": "Tomatensauce",
+    "tomatensosse": "Tomatensauce",
+    "tomatensauce": "Tomatensauce",
+    "bratensoße": "Bratensauce",
+    "bratensosse": "Bratensauce",
+    "bratensauce": "Bratensauce",
+    "salatsoße": "Salatsauce",
+    "salatsosse": "Salatsauce",
+    "salatsauce": "Salatsauce",
+    "pastasoße": "Pasta Sauce",
+    "pastasosse": "Pasta Sauce",
+    "pastasauce": "Pasta Sauce",
+    "eis": "Glacé",
+    "glace": "Glacé",
+    "glacé": "Glacé",
+    "speiseeis": "Glacé",
+    "eiscreme": "Glacé",
+    "wassereis": "Glacé",
+    "stieleis": "Glacé",
+    "vanilleeis": "Glacé",
+    "schokoeis": "Glacé",
+    "erdbeereis": "Glacé",
+    "nuss": "Nüsse",
+    "nüsse": "Nüsse",
+    "nuesse": "Nüsse",
+    "walnuss": "Baumnüsse",
+    "walnüsse": "Baumnüsse",
+    "walnuesse": "Baumnüsse",
+    "haselnuss": "Haselnüsse",
+    "haselnüsse": "Haselnüsse",
+    "haselnuesse": "Haselnüsse",
+    "erdnuss": "Erdnüsse",
+    "erdnüsse": "Erdnüsse",
+    "erdnuesse": "Erdnüsse",
+    "cashew": "Nüsse",
+    "cashews": "Nüsse",
+    "cashewnuss": "Nüsse",
+    "cashewnüsse": "Nüsse",
+    "paranuss": "Nüsse",
+    "paranüsse": "Nüsse",
+    "pekannuss": "Nüsse",
+    "pekannüsse": "Nüsse",
+    "macadamia": "Nüsse",
+    "macadamianuss": "Nüsse",
+    "macadamianüsse": "Nüsse",
+    "pinienkerne": "Pinienkerne",
+    "beeren": "Beeren",
+    "beere": "Beeren",
+    "erdbeeren": "Erdbeeren",
+    "erdbeere": "Erdbeeren",
+    "himbeeren": "Himbeeren",
+    "himbeere": "Himbeeren",
+    "heidelbeeren": "Heidelbeeren",
+    "heidelbeere": "Heidelbeeren",
+    "blaubeeren": "Heidelbeeren",
+    "blaubeere": "Heidelbeeren",
+    "brombeeren": "Brombeeren",
+    "brombeere": "Brombeeren",
+    "äpfel": "Äpfel",
+    "apfel": "Äpfel",
+    "birnen": "Birnen",
+    "birne": "Birnen",
+    "bananen": "Bananen",
+    "banane": "Bananen",
+    "trauben": "Trauben",
+    "weintrauben": "Trauben",
+    "tomaten": "Tomaten",
+    "tomate": "Tomaten",
+    "gurken": "Gurke",
+    "gurke": "Gurke",
+    "karotten": "Karotten",
+    "karotte": "Karotten",
+    "möhren": "Karotten",
+    "moehren": "Karotten",
+    "möhre": "Karotten",
+    "zwiebeln": "Zwiebeln",
+    "zwiebel": "Zwiebeln",
+    "kartoffeln": "Kartoffeln",
+    "kartoffel": "Kartoffeln",
+    "paprika": "Peperoni",
+    "peperoni": "Peperoni",
+    "chili": "Peperoncini",
+    "zucchini": "Zucchetti",
+    "aubergine": "Aubergine",
+    "auberginen": "Aubergine",
+    "salat": "Salat",
+    "pilze": "Pilze",
+    "pilz": "Pilze",
+    "champignons": "Pilze",
+    "hähnchen": "Poulet",
+    "haehnchen": "Poulet",
+    "hühnchen": "Poulet",
+    "hähnchenbrust": "Pouletbrüstli",
+    "putenbrust": "Pouletbrüstli",
+    "schnitzel": "Schnitzel",
+    "steak": "Steak",
+    "lachs": "Lachs",
+    "thunfisch": "Thunfisch",
+    "fisch": "Fisch",
+    "garnelen": "Garnelen",
+    "fischstäbchen": "Fischstäbli",
+    "croissant": "Gipfeli",
+    "croissants": "Gipfeli",
+    "plätzchen": "Guetzli",
+    "plaetzchen": "Guetzli",
+    "toilettenpapier": "WC-Papier",
+    "klopapier": "WC-Papier",
+    "müllsäcke": "Abfallsäcke",
+    "müllbeutel": "Abfallsäcke",
+    "mülltüten": "Abfallsäcke",
+    "küchenrolle": "Haushaltspapier",
+    "kuechenrolle": "Haushaltspapier",
+    "taschentücher": "Taschentücher",
+    "taschentuecher": "Taschentücher",
+    "zahnpasta": "Zahnpasta",
+    "zahnbürste": "Zahnbürsten",
+    "zahnbürsten": "Zahnbürsten",
+    "duschgel": "Duschmittel",
+    "shampoo": "Shampoo",
+    "seife": "Seife",
+    "spülmittel": "Spülmittel",
+    "waschmittel": "Waschmittel",
+    "geschirrtabs": "Geschirrtabs",
+    "putzmittel": "Putzmittel",
+    "weichspüler": "Weichspüler",
+    "hundefutter": "Hundefutter",
+    "katzenfutter": "Katzenfutter",
+    "vogelfutter": "Vogelfutter",
+    "katzenstreu": "Katzenstreu",
+    "hundeleckerli": "Hundesnack",
+    "katzenleckerli": "Katzensnack",
+    "schrauben": "Schrauben",
+    "nägel": "Nägel",
+    "batterien": "Batterien",
+    "batterie": "Batterien",
+    "blumenerde": "Blumenerde",
+    "pflanzen": "Pflanzen",
+    "blumen": "Blumen",
+    "backmischung": "Backpulver",
+    "backmischungen": "Backpulver",
+    "kuchenmischung": "Backpulver",
+    "kuchenmischungen": "Backpulver",
+    "brotbackmischung": "Brot",
+    "brotmischung": "Brot",
+    "backpulver": "Backpulver",
+    "vanillezucker": "Backpulver",
+    "vanillinzucker": "Backpulver",
+    "natron": "Backpulver",
+    "puderzucker": "Puderzucker",
+    "hefe": "Hefe",
+    "trockenhefe": "Hefe",
+    "kuchen": "Kuchen",
+    "torte": "Torte",
+    "torten": "Torte",
+    "muffins": "Muffins",
+    "muffin": "Muffins",
+    "glasur": "Backpulver",
+    "kuchenglasur": "Backpulver",
+    "schokoglasur": "Backpulver",
+    "streusel": "Backpulver",
+    "zuckerstreusel": "Backpulver",
+    "schokostreusel": "Backpulver",
+    "pudding": "Dessert",
+    "puddingpulver": "Dessert"
+  },
+  "compound_protected_items": [
+    "apfelsaft",
+    "backmischung",
+    "backmischungen",
+    "backpulver",
+    "bratwurst",
+    "brotbackmischung",
+    "brotmischung",
+    "cashewnuss",
+    "cashewnüsse",
+    "currywurst",
+    "eiersalat",
+    "eiscreme",
+    "erdbeereis",
+    "erdnuss",
+    "erdnüsse",
+    "fleischsalat",
+    "frischkase",
+    "frischkäse",
+    "hackfleisch",
+    "haselnuss",
+    "haselnüsse",
+    "kartoffelsalat",
+    "kochschinken",
+    "kraeuterbutter",
+    "kräuterbutter",
+    "kuchenbackmischung",
+    "kuchenglasur",
+    "kuchenmischung",
+    "leberwurst",
+    "nudelsalat",
+    "olivenoel",
+    "olivenöl",
+    "orangensaft",
+    "paranuss",
+    "paranüsse",
+    "puddingpulver",
+    "puderzucker",
+    "roggenbrot",
+    "rotkohl",
+    "sauerkraut",
+    "schokoeis",
+    "schokoglasur",
+    "speiseeis",
+    "toastbrot",
+    "tomatenmark",
+    "vanilleeis",
+    "vanillezucker",
+    "vollkornbrot",
+    "walnuesse",
+    "walnuss",
+    "walnüsse"
+  ]
+}

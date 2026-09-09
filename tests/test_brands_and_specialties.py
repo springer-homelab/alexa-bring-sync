@@ -167,3 +167,179 @@ def test_german_grammar_and_adjectives(nlu, catalog):
     # Passierte Tomaten -> Dosentomaten
     p5 = nlu.parse_items("passierte Tomaten", catalog)
     assert p5[0]["name"] == "Dosentomaten"
+
+def test_dual_index_german_catalog_resolution(nlu):
+    """German display names correctly resolve to Swiss Bring! catalog icons."""
+    cat_sections = {
+        "glacé": ["Glacé", "Fertig- & Tiefkühlprodukte"],
+        "eis": ["Glacé", "Fertig- & Tiefkühlprodukte"],
+        "baumnüsse": ["Baumnüsse", "Zutaten & Gewürze"],
+        "walnüsse": ["Baumnüsse", "Zutaten & Gewürze"],
+        "poulet": ["Poulet", "Fleisch & Fisch"],
+        "hähnchen": ["Poulet", "Fleisch & Fisch"],
+        "rahm": ["Rahm", "Milch & Käse"],
+        "sahne": ["Rahm", "Milch & Käse"],
+        "wc-papier": ["WC-Papier", "Pflege & Gesundheit"],
+        "toilettenpapier": ["WC-Papier", "Pflege & Gesundheit"],
+        "peperoni": ["Peperoni", "Obst & Gemüse"],
+        "paprika": ["Peperoni", "Obst & Gemüse"],
+        "zucchetti": ["Zucchetti", "Obst & Gemüse"],
+        "zucchini": ["Zucchetti", "Obst & Gemüse"],
+        "abfallsäcke": ["Abfallsäcke", "Haushalt"],
+        "müllsäcke": ["Abfallsäcke", "Haushalt"],
+        "haushaltspapier": ["Haushaltspapier", "Haushalt"],
+        "küchenrolle": ["Haushaltspapier", "Haushalt"],
+        "fischstäbli": ["Fischstäbli", "Fertig- & Tiefkühlprodukte"],
+        "fischstäbchen": ["Fischstäbli", "Fertig- & Tiefkühlprodukte"],
+        "erdnüsse": ["Erdnüsse", "Snacks & Süsswaren"],
+        "haselnüsse": ["Haselnüsse", "Zutaten & Gewürze"],
+        "äpfel": ["Äpfel", "Obst & Gemüse"],
+        "karotten": ["Karotten", "Obst & Gemüse"],
+        "tomaten": ["Tomaten", "Obst & Gemüse"],
+        "zwiebeln": ["Zwiebeln", "Obst & Gemüse"],
+        "reis": ["Reis", "Getreideprodukte"],
+        "nüsse": ["Nüsse", "Zutaten & Gewürze"],
+    }
+    assert nlu.resolve_icon_and_section("Eis", cat_sections) == ("Glacé", "Fertig- & Tiefkühlprodukte")
+    assert nlu.resolve_icon_and_section("Walnüsse", cat_sections) == ("Baumnüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Sahne", cat_sections) == ("Rahm", "Milch & Käse")
+    assert nlu.resolve_icon_and_section("Hähnchen", cat_sections) == ("Poulet", "Fleisch & Fisch")
+    assert nlu.resolve_icon_and_section("Toilettenpapier", cat_sections) == ("WC-Papier", "Pflege & Gesundheit")
+    assert nlu.resolve_icon_and_section("Paprika", cat_sections) == ("Peperoni", "Obst & Gemüse")
+    assert nlu.resolve_icon_and_section("Zucchini", cat_sections) == ("Zucchetti", "Obst & Gemüse")
+    assert nlu.resolve_icon_and_section("Müllsäcke", cat_sections) == ("Abfallsäcke", "Haushalt")
+    assert nlu.resolve_icon_and_section("Küchenrolle", cat_sections) == ("Haushaltspapier", "Haushalt")
+    assert nlu.resolve_icon_and_section("Fischstäbchen", cat_sections) == ("Fischstäbli", "Fertig- & Tiefkühlprodukte")
+
+def test_singular_plural_lemmatizer_resolution(nlu):
+    """Singular inputs resolve to catalog plurals and vice-versa."""
+    cat_sections = {
+        "walnüsse": ["Baumnüsse", "Zutaten & Gewürze"],
+        "haselnüsse": ["Haselnüsse", "Zutaten & Gewürze"],
+        "erdnüsse": ["Erdnüsse", "Snacks & Süsswaren"],
+        "äpfel": ["Äpfel", "Obst & Gemüse"],
+        "karotten": ["Karotten", "Obst & Gemüse"],
+        "tomaten": ["Tomaten", "Obst & Gemüse"],
+        "zwiebeln": ["Zwiebeln", "Obst & Gemüse"],
+    }
+    assert nlu.resolve_icon_and_section("Walnuss", cat_sections) == ("Baumnüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Haselnuss", cat_sections) == ("Haselnüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Erdnuss", cat_sections) == ("Erdnüsse", "Snacks & Süsswaren")
+    assert nlu.resolve_icon_and_section("Apfel", cat_sections) == ("Äpfel", "Obst & Gemüse")
+    assert nlu.resolve_icon_and_section("Karotte", cat_sections) == ("Karotten", "Obst & Gemüse")
+    assert nlu.resolve_icon_and_section("Tomate", cat_sections) == ("Tomaten", "Obst & Gemüse")
+    assert nlu.resolve_icon_and_section("Zwiebel", cat_sections) == ("Zwiebeln", "Obst & Gemüse")
+
+def test_nuts_and_ice_creams(nlu):
+    """Compounds ending in nut or ice cream resolve to canonical icons."""
+    assert nlu.resolve_icon_and_section("Vanilleeis") == ("Glacé", "Fertig- & Tiefkühlprodukte")
+    assert nlu.resolve_icon_and_section("Schokoeis") == ("Glacé", "Fertig- & Tiefkühlprodukte")
+    assert nlu.resolve_icon_and_section("Speiseeis") == ("Glacé", "Fertig- & Tiefkühlprodukte")
+    assert nlu.resolve_icon_and_section("Wassereis") == ("Glacé", "Fertig- & Tiefkühlprodukte")
+
+    assert nlu.resolve_icon_and_section("Cashewnüsse") == ("Nüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Cashewnuss") == ("Nüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Paranüsse") == ("Nüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Pekannuss") == ("Nüsse", "Zutaten & Gewürze")
+    assert nlu.resolve_icon_and_section("Macadamianüsse") == ("Nüsse", "Zutaten & Gewürze")
+
+def test_compound_suffix_exclusions(nlu):
+    """Reis and Fleisch must not be falsely recognized as Eis."""
+    assert nlu.resolve_icon_and_section("Basmatireis") == ("Reis", "Getreideprodukte")
+    assert nlu.resolve_icon_and_section("Milchreis") == ("Reis", "Getreideprodukte")
+    assert nlu.resolve_icon_and_section("Risottoreis") == ("Reis", "Getreideprodukte")
+    assert nlu.resolve_icon_and_section("Hackfleisch")[1] == "Fleisch & Fisch"
+
+def test_universal_category_heuristic_fallback(nlu):
+    """Unknown items across non-food and niche categories get categorized correctly."""
+    # Baumarkt & Garten
+    icon, sec = nlu.resolve_icon_and_section("Kabelbinder")
+    assert sec == "Baumarkt & Garten"
+    assert icon in ["Schrauben", "Gartenwerkzeug"]
+
+    icon, sec = nlu.resolve_icon_and_section("Akkuschrauber")
+    assert sec == "Baumarkt & Garten"
+
+    icon, sec = nlu.resolve_icon_and_section("Blumentopferde")
+    assert sec == "Baumarkt & Garten"
+
+    # Tierbedarf
+    icon, sec = nlu.resolve_icon_and_section("Hundeleckerli")
+    assert sec == "Tierbedarf"
+    assert icon in ["Hundefutter", "Hundesnack"]
+
+    icon, sec = nlu.resolve_icon_and_section("Katzenklo")
+    assert sec == "Tierbedarf"
+    assert icon == "Katzenfutter"
+
+    # Haushalt
+    icon, sec = nlu.resolve_icon_and_section("Glasreiniger")
+    assert sec == "Haushalt"
+    assert icon == "Putzmittel"
+
+    icon, sec = nlu.resolve_icon_and_section("Entkalker")
+    assert sec == "Haushalt"
+
+    icon, sec = nlu.resolve_icon_and_section("Müllbeutel")
+    assert sec == "Haushalt"
+    assert icon in ["Abfallsäcke", "Müllsäcke"]
+
+    # Pflege & Gesundheit
+    icon, sec = nlu.resolve_icon_and_section("Zahnbürste")
+    assert sec == "Pflege & Gesundheit"
+    assert icon in ["Zahnbürsten", "Zahnpasta"]
+
+    icon, sec = nlu.resolve_icon_and_section("Sonnencreme")
+    assert sec == "Pflege & Gesundheit"
+
+    icon, sec = nlu.resolve_icon_and_section("Nasenspray")
+    assert sec == "Pflege & Gesundheit"
+
+    # Getränke
+    icon, sec = nlu.resolve_icon_and_section("Apfelschorle")
+    assert sec == "Getränke"
+    assert icon == "Saft"
+
+    icon, sec = nlu.resolve_icon_and_section("Energydrink")
+    assert sec == "Getränke"
+
+def test_eis_vs_eisen_and_chips_detail(nlu):
+    # 1. Eis must never stem or match to Eisen even if Eisen is in catalog
+    cat = ["Chips", "Eisen", "Äpfel"]
+    assert nlu._stem_german("eisen") == "eisen"
+    assert nlu._stem_german("eis") == "eis"
+    assert "eisen" not in nlu._generate_number_variants("eis")
+    assert "eis" not in nlu._generate_number_variants("eisen")
+
+    assert nlu.match_catalog_name("eis", cat) == "Eis"
+    assert nlu.match_catalog_name("eisen", cat) == "Eisen"
+    assert nlu.match_catalog_name("chips", cat) == "Chips"
+
+    parsed = nlu.parse_items("setze chips und eis auf die einkaufsliste", cat)
+    assert len(parsed) == 2
+    assert parsed[0]["name"] == "Chips"
+    assert parsed[1]["name"] == "Eis"
+
+    # 2. Chips icon & section must resolve to Pommes Chips
+    cat_sections = {
+        "chips": ["Pommes Chips", "Snacks & Süsswaren"],
+        "eis": ["Glacé", "Fertig- & Tiefkühlprodukte"],
+    }
+    icon, sec = nlu.resolve_icon_and_section("Chips", cat_sections)
+    assert icon == "Pommes Chips"
+    assert sec == "Snacks & Süsswaren"
+
+    icon, sec = nlu.resolve_icon_and_section("Eis", cat_sections)
+    assert icon == "Glacé"
+    assert sec == "Fertig- & Tiefkühlprodukte"
+
+def test_bring_icon_normalization():
+    from custom_components.alexa_bring.const import normalize_bring_icon_id
+    assert normalize_bring_icon_id("Pommes Chips") == "Pommes_Chips"
+    assert normalize_bring_icon_id("Glacé") == "Glace"
+    assert normalize_bring_icon_id("Baumnüsse") == "Baumnuesse"
+    assert normalize_bring_icon_id("WC-Papier") == "WC_Papier"
+    assert normalize_bring_icon_id("Abfallsäcke") == "Abfallsaecke"
+    assert normalize_bring_icon_id("Fischstäbli") == "Fischstaebli"
+
+

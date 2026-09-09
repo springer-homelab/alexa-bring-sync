@@ -16,3 +16,28 @@ ATTR_SPOKEN_TEXT = "spoken_text"
 # Config Flow keys
 CONF_MEDIA_PLAYERS = "media_players"
 CONF_TODO_LIST = "todo_list"
+
+
+def normalize_bring_icon_id(icon: str) -> str:
+    """Normalize an icon identifier according to Bring!'s CDN specifications."""
+    if not icon:
+        return icon
+    replacements = {
+        '\\s': '_',
+        ' ': '_',
+        '-': '_',
+        '!': '',
+        'ä': 'ae', 'Ä': 'Ae',
+        'ö': 'oe', 'Ö': 'Oe',
+        'ü': 'ue', 'Ü': 'Ue',
+        'ß': 'ss',
+        'é': 'e', 'É': 'E',
+        'è': 'e', 'È': 'E',
+        'ê': 'e', 'Ê': 'E',
+        'á': 'a', 'Á': 'A',
+        'à': 'a', 'À': 'A',
+    }
+    res = icon
+    for old, new in replacements.items():
+        res = res.replace(old, new)
+    return res

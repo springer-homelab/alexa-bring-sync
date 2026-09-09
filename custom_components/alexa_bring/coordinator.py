@@ -8,7 +8,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import DOMAIN
+from .const import DOMAIN, normalize_bring_icon_id
 from .bring_api import BringAPI
 from .nlu_parser import NLUParsingEngine
 
@@ -38,24 +38,49 @@ class BringDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raw_items = await self.api.get_active_items()
             details_map = await self.api.get_item_details_map()
             catalog_sections = await self.api.get_catalog_sections()
+            display_names = await self.api.get_display_names()
 
-            # Auto-assign icons & categories to custom items missing details
+            # Auto-assign icons & categories to custom items missing or having outdated details.
+            # Also purge obsolete custom details from native catalog items (which makes Bring! treat them as "eigene Artikel").
             for item in raw_items:
                 item_name = item.get('name') or item.get('itemId') or ''
                 if not item_name:
                     continue
 
                 low_name = item_name.strip().lower()
-                # If item is not in catalog and has no detail yet, assign one
-                if item_name not in catalog and low_name not in details_map:
-                    icon, section = self.nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
-                    if icon and icon.lower() != low_name:
-                        _LOGGER.info("Auto-assigning Bring! detail to '%s': icon='%s', section='%s'", item_name, icon, section)
-                        await self.api.save_item_detail(item_name, icon, section)
+                icon, section = self.nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
+                if not icon or not section:
+                    continue
+
+                norm_icon = normalize_bring_icon_id(icon)
+                is_native = low_name in catalog_sections
+
+                existing_det = details_map.get(low_name)
+                if is_native:
+                    if existing_det and existing_det.get('uuid'):
+                        _LOGGER.info("Purging obsolete custom detail for native catalog item '%s'", item_name)
+                        await self.api.delete_item_detail(existing_det['uuid'])
+                        details_map.pop(low_name, None)
+                else:
+                    needs_save = False
+                    if not existing_det:
+                        needs_save = True
+                    else:
+                        existing_icon = (existing_det.get('userIconItemId') or '').strip()
+                        existing_sec = (existing_det.get('userSectionId') or '').strip()
+                        if existing_icon.lower() != norm_icon.lower() or existing_sec != section:
+                            needs_save = True
+
+                    if needs_save:
+                        _LOGGER.info("Auto-assigning Bring! detail to '%s': icon='%s', section='%s'", item_name, norm_icon, section)
+                        await self.api.save_item_detail(item_name, norm_icon, section)
+                        details_map[low_name] = self.api.details_cache.get(low_name, {})
 
             formatted_items: list[str] = []
             for item in raw_items:
                 name = item.get('name') or item.get('itemId')
+                if name and name.lower() in display_names:
+                    name = display_names[name.lower()]
                 spec = item.get('specification') or ''
                 full = f"{name} ({spec})".strip() if spec else name.strip()
                 formatted_items.append(full)

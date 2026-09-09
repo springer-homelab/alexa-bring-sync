@@ -12,7 +12,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.event import async_track_state_change_event
 
-from .const import DOMAIN, CONF_LIST_NAME, SERVICE_SYNC_TEXT, ATTR_SPOKEN_TEXT, CONF_MEDIA_PLAYERS, CONF_TODO_LIST
+from .const import DOMAIN, CONF_LIST_NAME, SERVICE_SYNC_TEXT, ATTR_SPOKEN_TEXT, CONF_MEDIA_PLAYERS, CONF_TODO_LIST, normalize_bring_icon_id
 from .bring_api import BringAPI
 from .nlu_parser import NLUParsingEngine, detect_operation, is_voice_question, has_shopping_intent, is_item_match
 from .coordinator import BringDataUpdateCoordinator
@@ -134,10 +134,29 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     for item in parsed_items:
                         item_name = item['name']
                         low_name = item_name.strip().lower()
-                        if item_name not in catalog and low_name not in details_map:
-                            icon, section = nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
-                            if icon and icon.lower() != low_name:
-                                hass.async_create_task(api.save_item_detail(item_name, icon, section))
+                        icon, section = nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
+                        if icon and section:
+                            norm_icon = normalize_bring_icon_id(icon)
+                            is_native = low_name in catalog_sections
+
+                            existing_det = details_map.get(low_name)
+                            if is_native:
+                                if existing_det and existing_det.get('uuid'):
+                                    await api.delete_item_detail(existing_det['uuid'])
+                                    details_map.pop(low_name, None)
+                            else:
+                                needs_save = False
+                                if not existing_det:
+                                    needs_save = True
+                                else:
+                                    existing_icon = (existing_det.get('userIconItemId') or '').strip()
+                                    existing_sec = (existing_det.get('userSectionId') or '').strip()
+                                    if existing_icon.lower() != norm_icon.lower() or existing_sec != section:
+                                        needs_save = True
+
+                                if needs_save:
+                                    await api.save_item_detail(item_name, norm_icon, section)
+                                    details_map[low_name] = api.details_cache.get(low_name, {})
                 await coordinator.async_request_refresh()
             else:
                 _LOGGER.error("Failed to sync items to Bring!")
