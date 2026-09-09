@@ -130,6 +130,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 _LOGGER.info("Successfully synced to Bring!: %s", changes)
                 if op == 'TO_PURCHASE':
                     catalog_sections = await api.get_catalog_sections()
+                    native_catalog = await api.get_native_catalog()
                     details_map = await api.get_item_details_map()
                     for item in parsed_items:
                         item_name = item['name']
@@ -137,7 +138,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         icon, section = nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
                         if icon and section:
                             norm_icon = normalize_bring_icon_id(icon)
-                            is_native = low_name in catalog_sections
+                            is_native = low_name in native_catalog
 
                             existing_det = details_map.get(low_name)
                             if is_native:

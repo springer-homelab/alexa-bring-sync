@@ -114,3 +114,39 @@ def test_native_catalog_items(nlu, catalog_sections):
     icon, sec = nlu.resolve_icon_and_section("Äpfel", catalog_sections)
     assert icon == "Äpfel"
     assert sec == "Früchte & Gemüse"
+
+def test_singular_plural_catalog_variants(nlu):
+    """Test that grammatical number variants (e.g. Gurken, Apfel) resolve to their catalog counterpart icon."""
+    cat_sec = {
+        "gurke": ["Gurke", "Obst & Gemüse"],
+        "gurken": ["Gurke", "Obst & Gemüse"],
+        "äpfel": ["Äpfel", "Obst & Gemüse"],
+        "apfel": ["Äpfel", "Obst & Gemüse"],
+        "bananen": ["Bananen", "Obst & Gemüse"],
+        "banane": ["Bananen", "Obst & Gemüse"],
+    }
+    native_catalog = {"gurke", "äpfel", "bananen"}
+
+    # True native items must be in native_catalog
+    assert "gurke" in native_catalog
+    assert "äpfel" in native_catalog
+    assert "bananen" in native_catalog
+
+    # Grammatical variants are NOT in native_catalog (Bring client needs custom detail for these!)
+    assert "gurken" not in native_catalog
+    assert "apfel" not in native_catalog
+    assert "banane" not in native_catalog
+
+    # But their icon and section must resolve accurately so custom detail can be assigned
+    icon_g, sec_g = nlu.resolve_icon_and_section("Gurken", cat_sec)
+    assert icon_g == "Gurke"
+    assert sec_g == "Obst & Gemüse"
+
+    icon_a, sec_a = nlu.resolve_icon_and_section("Apfel", cat_sec)
+    assert icon_a == "Äpfel"
+    assert sec_a == "Obst & Gemüse"
+
+    icon_b, sec_b = nlu.resolve_icon_and_section("Banane", cat_sec)
+    assert icon_b == "Bananen"
+    assert sec_b == "Obst & Gemüse"
+

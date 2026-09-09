@@ -29,11 +29,14 @@ class BringAPI:
         self.details_cache: dict[str, dict[str, Any]] = {}
         self.catalog_sections: dict[str, tuple[str, str]] = {}
         self.display_names: dict[str, str] = {}
+        self.native_catalog: set[str] = set()
         
         self._cache_file = os.path.join(self.cache_dir, "bring_auth_cache.json")
         self._catalog_file = os.path.join(self.cache_dir, "bring_catalog_cache.json")
         self._catalog_sections_file = os.path.join(self.cache_dir, "bring_catalog_sections_cache.json")
         self._display_names_file = os.path.join(self.cache_dir, "bring_display_names_cache.json")
+        self._native_catalog_file = os.path.join(self.cache_dir, "bring_native_catalog_cache.json")
+
 
     def _get_headers(self) -> dict[str, str]:
         headers = {
@@ -246,6 +249,11 @@ class BringAPI:
                             with open(self._display_names_file, 'r', encoding='utf-8') as f:
                                 return json.load(f)
                         self.display_names = await asyncio.to_thread(_load_disp)
+                    if os.path.exists(self._native_catalog_file):
+                        def _load_nat():
+                            with open(self._native_catalog_file, 'r', encoding='utf-8') as f:
+                                return set(json.load(f))
+                        self.native_catalog = await asyncio.to_thread(_load_nat)
                     return self.catalog_sections
             except Exception:
                 pass
@@ -258,6 +266,7 @@ class BringAPI:
                     cat = data.get('catalog', {})
                     mapping = {}
                     display_names = {}
+                    native_items = set()
                     for s in cat.get('sections', []):
                         s_name = s.get('sectionId') or s.get('name')
                         for item in s.get('items', []):
@@ -265,8 +274,10 @@ class BringAPI:
                             disp_name = item.get('name')
                             if icon_id and s_name:
                                 mapping[icon_id.lower()] = [icon_id, s_name]
+                                native_items.add(icon_id.lower())
                             if disp_name and s_name and icon_id:
                                 mapping[disp_name.lower()] = [icon_id, s_name]
+                                native_items.add(disp_name.lower())
                                 if icon_id.lower() != disp_name.lower():
                                     display_names[icon_id.lower()] = disp_name
                                 # Normalized umlauts version (e.g. walnusse -> Baumnüsse)
@@ -294,12 +305,15 @@ class BringAPI:
                     if mapping:
                         self.catalog_sections = mapping
                         self.display_names = display_names
+                        self.native_catalog = native_items
                         def _save():
                             os.makedirs(os.path.dirname(self._catalog_sections_file), exist_ok=True)
                             with open(self._catalog_sections_file, 'w', encoding='utf-8') as f:
                                 json.dump(self.catalog_sections, f, ensure_ascii=False)
                             with open(self._display_names_file, 'w', encoding='utf-8') as f:
                                 json.dump(self.display_names, f, ensure_ascii=False)
+                            with open(self._native_catalog_file, 'w', encoding='utf-8') as f:
+                                json.dump(list(self.native_catalog), f, ensure_ascii=False)
                         await asyncio.to_thread(_save)
                         return self.catalog_sections
         except Exception as e:
@@ -307,11 +321,32 @@ class BringAPI:
 
         return self.catalog_sections
 
+    async def get_native_catalog(self) -> set[str]:
+        """Fetch exact native catalog item IDs and names (lowercase) recognized natively by Bring! client."""
+        if self.native_catalog:
+            return self.native_catalog
+
+        if not self.catalog_sections:
+            await self.get_catalog_sections()
+
+        if not self.native_catalog and self.catalog_sections:
+            # Fallback reconstruction: exact native entries where key matches raw itemId or displayName
+            disp = self.display_names
+            for k, v in self.catalog_sections.items():
+                if isinstance(v, (list, tuple)) and len(v) >= 1:
+                    raw_id = v[0].lower()
+                    raw_disp = disp.get(raw_id, '').lower()
+                    if k == raw_id or (raw_disp and k == raw_disp):
+                        self.native_catalog.add(k)
+
+        return self.native_catalog
+
     async def get_display_names(self) -> dict[str, str]:
         """Fetch mapping of catalog itemId (lowercase) -> localized display name."""
         if not self.display_names:
             await self.get_catalog_sections()
         return self.display_names
+
 
     async def get_item_details_map(self) -> dict[str, dict[str, Any]]:
         """Fetch custom item details (icons, sections) for the list."""

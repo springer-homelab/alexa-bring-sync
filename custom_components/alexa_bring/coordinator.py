@@ -39,6 +39,7 @@ class BringDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             details_map = await self.api.get_item_details_map()
             catalog_sections = await self.api.get_catalog_sections()
             display_names = await self.api.get_display_names()
+            native_catalog = await self.api.get_native_catalog()
 
             # Auto-assign icons & categories to custom items missing or having outdated details.
             # Also purge obsolete custom details from native catalog items (which makes Bring! treat them as "eigene Artikel").
@@ -53,7 +54,7 @@ class BringDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     continue
 
                 norm_icon = normalize_bring_icon_id(icon)
-                is_native = low_name in catalog_sections
+                is_native = low_name in native_catalog
 
                 existing_det = details_map.get(low_name)
                 if is_native:
