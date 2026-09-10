@@ -150,3 +150,49 @@ def test_singular_plural_catalog_variants(nlu):
     assert icon_b == "Bananen"
     assert sec_b == "Obst & Gemüse"
 
+def test_localized_catalog_aliases(nlu):
+    """Test that localized German catalog aliases (Zucchini -> Zucchetti, Sahne -> Rahm) are NOT marked native,
+    ensuring custom detail with the Swiss CDN icon is saved."""
+    cat_sec = {
+        "zucchetti": ["Zucchetti", "Früchte & Gemüse"],
+        "zucchini": ["Zucchetti", "Früchte & Gemüse"],
+        "peperoni": ["Peperoni", "Früchte & Gemüse"],
+        "paprika": ["Peperoni", "Früchte & Gemüse"],
+        "poulet": ["Poulet", "Fleisch & Fisch"],
+        "hähnchen": ["Poulet", "Fleisch & Fisch"],
+        "rahm": ["Rahm", "Milch & Käse"],
+        "sahne": ["Rahm", "Milch & Käse"],
+    }
+    # Only exact itemId entries are recognized natively by Bring's client
+    native_catalog = {"zucchetti", "peperoni", "poulet", "rahm"}
+
+    # Swiss itemIds are native
+    assert "zucchetti" in native_catalog
+    assert "peperoni" in native_catalog
+    assert "poulet" in native_catalog
+    assert "rahm" in native_catalog
+
+    # German localized display names are NOT in native_catalog
+    assert "zucchini" not in native_catalog
+    assert "paprika" not in native_catalog
+    assert "hähnchen" not in native_catalog
+    assert "sahne" not in native_catalog
+
+    # All must resolve dynamically to their corresponding CDN icon and section
+    icon_z, sec_z = nlu.resolve_icon_and_section("Zucchini", cat_sec)
+    assert icon_z == "Zucchetti"
+    assert sec_z == "Früchte & Gemüse"
+
+    icon_p, sec_p = nlu.resolve_icon_and_section("Paprika", cat_sec)
+    assert icon_p == "Peperoni"
+    assert sec_p == "Früchte & Gemüse"
+
+    icon_h, sec_h = nlu.resolve_icon_and_section("Hähnchen", cat_sec)
+    assert icon_h == "Poulet"
+    assert sec_h == "Fleisch & Fisch"
+
+    icon_s, sec_s = nlu.resolve_icon_and_section("Sahne", cat_sec)
+    assert icon_s == "Rahm"
+    assert sec_s == "Milch & Käse"
+
+

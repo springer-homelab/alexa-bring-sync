@@ -277,9 +277,9 @@ class BringAPI:
                                 native_items.add(icon_id.lower())
                             if disp_name and s_name and icon_id:
                                 mapping[disp_name.lower()] = [icon_id, s_name]
-                                native_items.add(disp_name.lower())
                                 if icon_id.lower() != disp_name.lower():
                                     display_names[icon_id.lower()] = disp_name
+
                                 # Normalized umlauts version (e.g. walnusse -> Baumnüsse)
                                 norm = (
                                     disp_name.lower()
@@ -330,16 +330,15 @@ class BringAPI:
             await self.get_catalog_sections()
 
         if not self.native_catalog and self.catalog_sections:
-            # Fallback reconstruction: exact native entries where key matches raw itemId or displayName
-            disp = self.display_names
+            # Fallback reconstruction: exact native entries where key matches raw itemId
             for k, v in self.catalog_sections.items():
                 if isinstance(v, (list, tuple)) and len(v) >= 1:
                     raw_id = v[0].lower()
-                    raw_disp = disp.get(raw_id, '').lower()
-                    if k == raw_id or (raw_disp and k == raw_disp):
+                    if k == raw_id:
                         self.native_catalog.add(k)
 
         return self.native_catalog
+
 
     async def get_display_names(self) -> dict[str, str]:
         """Fetch mapping of catalog itemId (lowercase) -> localized display name."""
