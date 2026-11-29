@@ -16,11 +16,11 @@ def catalog():
 @pytest.fixture
 def catalog_sections():
     return {
-        "cola": ["Cola", "Getränke"],
-        "spezi": ["Spezi", "Getränke"],
-        "energy drink": ["Energy Drink", "Getränke"],
-        "bier": ["Bier", "Getränke"],
-        "waschmittel": ["Waschmittel", "Haushalt"],
+        "cola": ["Cola", "Getränke & Tabak"],
+        "limonade": ["Limonade", "Getränke & Tabak"],
+        "energy drink": ["Energy Drink", "Getränke & Tabak"],
+        "bier": ["Bier", "Getränke & Tabak"],
+        "waschmittel": ["Waschmittel", "Haushalt & Gesundheit"],
         "taschentücher": ["Taschentücher", "Pflege & Gesundheit"],
         "zahnpasta": ["Zahnpasta", "Pflege & Gesundheit"],
         "pizza": ["Pizza", "Fertig- & Tiefkühlprodukte"],
@@ -72,30 +72,30 @@ def test_brand_and_product_collision_free_preservation(nlu, catalog):
     assert p6[0]["specification"] == ""
 
 def test_unambiguous_brand_icon_and_section(nlu, catalog_sections):
-    # Coca-Cola Zero -> Cola (Getränke)
+    # Coca-Cola Zero -> Cola (Getränke & Tabak)
     icon, sec = nlu.resolve_icon_and_section("Coca-Cola Zero", catalog_sections)
     assert icon == "Cola"
-    assert sec == "Getränke"
+    assert sec == "Getränke & Tabak"
 
-    # Paulaner Spezi -> Spezi (Getränke)
+    # Paulaner Spezi -> Limonade (Getränke & Tabak)
     icon, sec = nlu.resolve_icon_and_section("Paulaner Spezi", catalog_sections)
-    assert icon == "Spezi"
-    assert sec == "Getränke"
+    assert icon == "Limonade"
+    assert sec == "Getränke & Tabak"
 
-    # Red Bull -> Energy Drink (Getränke)
+    # Red Bull -> Energy Drink (Getränke & Tabak)
     icon, sec = nlu.resolve_icon_and_section("Red Bull", catalog_sections)
     assert icon == "Energy Drink"
-    assert sec == "Getränke"
+    assert sec == "Getränke & Tabak"
 
-    # Augustiner -> Bier (Getränke)
+    # Augustiner -> Bier (Getränke & Tabak)
     icon, sec = nlu.resolve_icon_and_section("Augustiner", catalog_sections)
     assert icon == "Bier"
-    assert sec == "Getränke"
+    assert sec == "Getränke & Tabak"
 
-    # Persil -> Waschmittel (Haushalt)
+    # Persil -> Waschmittel (Haushalt & Gesundheit)
     icon, sec = nlu.resolve_icon_and_section("Persil", catalog_sections)
     assert icon == "Waschmittel"
-    assert sec == "Haushalt"
+    assert sec == "Haushalt & Gesundheit"
 
 def test_baking_mixes_and_ingredients_icon_and_section(nlu, catalog_sections):
     # Dr. Oetker Backmischung -> Backpulver (Zutaten & Gewürze)
@@ -272,16 +272,16 @@ def test_universal_category_heuristic_fallback(nlu):
     assert sec == "Tierbedarf"
     assert icon == "Katzenfutter"
 
-    # Haushalt
+    # Haushalt & Gesundheit
     icon, sec = nlu.resolve_icon_and_section("Glasreiniger")
-    assert sec == "Haushalt"
+    assert sec == "Haushalt & Gesundheit"
     assert icon == "Putzmittel"
 
     icon, sec = nlu.resolve_icon_and_section("Entkalker")
-    assert sec == "Haushalt"
+    assert sec == "Haushalt & Gesundheit"
 
     icon, sec = nlu.resolve_icon_and_section("Müllbeutel")
-    assert sec == "Haushalt"
+    assert sec == "Haushalt & Gesundheit"
     assert icon in ["Abfallsäcke", "Müllsäcke"]
 
     # Pflege & Gesundheit
@@ -295,13 +295,13 @@ def test_universal_category_heuristic_fallback(nlu):
     icon, sec = nlu.resolve_icon_and_section("Nasenspray")
     assert sec == "Pflege & Gesundheit"
 
-    # Getränke
+    # Getränke & Tabak
     icon, sec = nlu.resolve_icon_and_section("Apfelschorle")
-    assert sec == "Getränke"
-    assert icon == "Saft"
+    assert sec == "Getränke & Tabak"
+    assert icon == "Apfelsaft"
 
     icon, sec = nlu.resolve_icon_and_section("Energydrink")
-    assert sec == "Getränke"
+    assert sec == "Getränke & Tabak"
 
 def test_eis_vs_eisen_and_chips_detail(nlu):
     # 1. Eis must never stem or match to Eisen even if Eisen is in catalog

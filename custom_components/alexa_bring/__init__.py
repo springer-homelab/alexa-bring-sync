@@ -1,6 +1,7 @@
 """The Alexa-Bring! Sync integration."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 import voluptuous as vol
@@ -8,6 +9,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform, EVENT_STATE_CHANGED
 from homeassistant.core import HomeAssistant, ServiceCall, Event
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.event import async_track_state_change_event
@@ -19,10 +21,57 @@ from .coordinator import BringDataUpdateCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
+TODO_RECONCILE_DEBOUNCE_SECONDS = 3.0
 
 SERVICE_SYNC_SCHEMA = vol.Schema({
     vol.Required(ATTR_SPOKEN_TEXT): cv.string,
 })
+
+
+def compute_reconcile_plan(
+    amazon_summaries: list[str],
+    bring_names: list[str],
+    prev_amazon_summaries: list[str],
+    prev_bring_names: list[str],
+    initialized: bool,
+) -> dict[str, list[str]]:
+    """Compute bidirectional sync actions between Amazon Todo and Bring!."""
+    unmatched_amazon: list[str] = []
+    remaining_bring = list(bring_names)
+
+    for summary in amazon_summaries:
+        matched_bring = next(
+            (b_item for b_item in remaining_bring if is_item_match(summary, b_item)),
+            None,
+        )
+        if matched_bring is not None:
+            remaining_bring.remove(matched_bring)
+        else:
+            unmatched_amazon.append(summary)
+
+    import_to_bring: list[str] = []
+    remove_from_amazon: list[str] = []
+    add_to_amazon = remaining_bring
+
+    for summary in unmatched_amazon:
+        if not initialized:
+            remove_from_amazon.append(summary)
+        elif any(is_item_match(summary, prev_b) for prev_b in prev_bring_names):
+            # Item was previously in Bring! and is now gone -> checked off in Bring!
+            remove_from_amazon.append(summary)
+        elif not any(is_item_match(summary, prev_a) for prev_a in prev_amazon_summaries):
+            # Brand-new item added on Amazon Todo (App, Fire TV, or voice fallback)
+            import_to_bring.append(summary)
+        else:
+            # Stale unmatched Amazon item from an earlier cycle -> keep Bring! authoritative
+            remove_from_amazon.append(summary)
+
+    return {
+        "import_to_bring": import_to_bring,
+        "remove_from_amazon": remove_from_amazon,
+        "add_to_amazon": add_to_amazon,
+    }
+
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Alexa-Bring! Sync from a config entry."""
@@ -38,8 +87,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
     
     if not await api.authenticate():
-        _LOGGER.error("Failed to authenticate with Bring!")
-        return False
+        raise ConfigEntryNotReady("Failed to authenticate with Bring! API; Home Assistant will retry")
         
     nlu_engine = NLUParsingEngine()
     
@@ -53,7 +101,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "api": api,
         "nlu_engine": nlu_engine,
         "coordinator": coordinator,
-        "listeners": []
+        "listeners": [],
+        "debounce_handles": [],
     }
 
     # Clean up obsolete/orphaned legacy entities from previous YAML setup
@@ -92,75 +141,99 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
+    async def sync_text_to_bring(
+        text: str,
+        *,
+        op_override: str | None = None,
+        refresh: bool = True,
+        action_label: str = "sync_spoken_text",
+    ) -> bool:
+        """Parse text and sync items to Bring! API."""
+        cleaned = text.strip()
+        if not cleaned:
+            return False
+
+        coordinator.last_spoken_text = cleaned
+        coordinator.last_action = action_label
+        op = op_override or detect_operation(cleaned)
+        catalog = await api.get_catalog()
+        parsed_items = nlu_engine.parse_items(cleaned, catalog)
+
+        if not parsed_items and op_override == "TO_PURCHASE":
+            parsed_items = [{"name": cleaned, "specification": ""}]
+
+        if not parsed_items:
+            _LOGGER.info("No valid items parsed from: %s", cleaned)
+            return False
+
+        if op == "TO_RECENTLY":
+            raw_active = await api.get_active_items()
+            active_item_names = [
+                it.get("itemId") or it.get("name")
+                for it in raw_active
+                if it.get("itemId") or it.get("name")
+            ]
+            for item in parsed_items:
+                resolved = nlu_engine.resolve_removal_target(item["name"], active_item_names)
+                if resolved != item["name"]:
+                    _LOGGER.info("Resolved removal target '%s' -> '%s'", item["name"], resolved)
+                    item["name"] = resolved
+
+        changes = [
+            {
+                "accuracy": "0.0",
+                "altitude": "0.0",
+                "latitude": "0.0",
+                "longitude": "0.0",
+                "itemId": item["name"],
+                "spec": item["specification"],
+                "operation": op,
+            }
+            for item in parsed_items
+        ]
+
+        success = await api.execute_batch_changes(changes)
+        if not success:
+            _LOGGER.error("Failed to sync items to Bring!")
+            return False
+
+        _LOGGER.info("Successfully synced to Bring!: %s", changes)
+        if op == "TO_PURCHASE":
+            catalog_sections = await api.get_catalog_sections()
+            native_catalog = await api.get_native_catalog()
+            details_map = await api.get_item_details_map()
+            for item in parsed_items:
+                item_name = item["name"]
+                low_name = item_name.strip().lower()
+                icon, section = nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
+                if not (icon and section):
+                    continue
+                norm_icon = normalize_bring_icon_id(icon)
+                existing_det = details_map.get(low_name)
+                if low_name in native_catalog:
+                    if existing_det and existing_det.get("uuid"):
+                        await api.delete_item_detail(existing_det["uuid"])
+                        details_map.pop(low_name, None)
+                    continue
+
+                existing_icon = ((existing_det or {}).get("userIconItemId") or "").strip()
+                existing_sec = ((existing_det or {}).get("userSectionId") or "").strip()
+                if (
+                    not existing_det
+                    or existing_icon.lower() != norm_icon.lower()
+                    or existing_sec != section
+                ):
+                    await api.save_item_detail(item_name, norm_icon, section)
+                    details_map[low_name] = api.details_cache.get(low_name, {})
+
+        if refresh:
+            await coordinator.async_request_refresh()
+        return True
+
     async def handle_sync_spoken_text(call: ServiceCall):
         """Handle the service call."""
         text = call.data.get(ATTR_SPOKEN_TEXT, "")
-        if not text:
-            return
-            
-        coordinator.last_spoken_text = text
-        coordinator.last_action = "sync_spoken_text"
-        op = detect_operation(text)
-        catalog = await api.get_catalog()
-        parsed_items = nlu_engine.parse_items(text, catalog)
-        
-        if not parsed_items:
-            _LOGGER.info("No valid items parsed from: %s", text)
-            return
-
-        if op == 'TO_RECENTLY':
-            raw_active = await api.get_active_items()
-            active_item_names = [it.get('itemId') or it.get('name') for it in raw_active if it.get('itemId') or it.get('name')]
-            for item in parsed_items:
-                resolved = nlu_engine.resolve_removal_target(item['name'], active_item_names)
-                if resolved != item['name']:
-                    _LOGGER.info("Resolved removal target '%s' -> '%s'", item['name'], resolved)
-                    item['name'] = resolved
-            
-        changes = []
-        for item in parsed_items:
-            changes.append({
-                'accuracy': '0.0', 'altitude': '0.0', 'latitude': '0.0', 'longitude': '0.0',
-                'itemId': item['name'], 'spec': item['specification'], 'operation': op
-            })
-            
-        if changes:
-            success = await api.execute_batch_changes(changes)
-            if success:
-                _LOGGER.info("Successfully synced to Bring!: %s", changes)
-                if op == 'TO_PURCHASE':
-                    catalog_sections = await api.get_catalog_sections()
-                    native_catalog = await api.get_native_catalog()
-                    details_map = await api.get_item_details_map()
-                    for item in parsed_items:
-                        item_name = item['name']
-                        low_name = item_name.strip().lower()
-                        icon, section = nlu_engine.resolve_icon_and_section(item_name, catalog_sections)
-                        if icon and section:
-                            norm_icon = normalize_bring_icon_id(icon)
-                            is_native = low_name in native_catalog
-
-                            existing_det = details_map.get(low_name)
-                            if is_native:
-                                if existing_det and existing_det.get('uuid'):
-                                    await api.delete_item_detail(existing_det['uuid'])
-                                    details_map.pop(low_name, None)
-                            else:
-                                needs_save = False
-                                if not existing_det:
-                                    needs_save = True
-                                else:
-                                    existing_icon = (existing_det.get('userIconItemId') or '').strip()
-                                    existing_sec = (existing_det.get('userSectionId') or '').strip()
-                                    if existing_icon.lower() != norm_icon.lower() or existing_sec != section:
-                                        needs_save = True
-
-                                if needs_save:
-                                    await api.save_item_detail(item_name, norm_icon, section)
-                                    details_map[low_name] = api.details_cache.get(low_name, {})
-                await coordinator.async_request_refresh()
-            else:
-                _LOGGER.error("Failed to sync items to Bring!")
+        await sync_text_to_bring(text, action_label="sync_spoken_text")
 
     hass.services.async_register(
         DOMAIN, SERVICE_SYNC_TEXT, handle_sync_spoken_text, schema=SERVICE_SYNC_SCHEMA
@@ -208,58 +281,142 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         listener = async_track_state_change_event(hass, media_players, alexa_state_changed_listener)
         hass.data[DOMAIN][entry.entry_id]["listeners"].append(listener)
 
-    # 2. Todo Reconciler
+    # 2. Bidirectional Todo Reconciler (Bring! + Amazon Todo)
     if todo_list:
+        reconcile_lock = asyncio.Lock()
+        reconcile_state: dict[str, object] = {
+            "prev_bring": list((coordinator.data or {}).get("items", [])),
+            "prev_amazon": [],
+            "initialized": False,
+        }
+        pending_debounce: list[asyncio.TimerHandle | None] = [None]
+
         async def reconcile_amazon_todo():
-            """Reconcile Bring! items with Amazon Todo."""
-            if not coordinator.data:
-                return
-            bring_names = coordinator.data.get("items", []).copy()
-            
-            try:
-                # Fetch Amazon items
-                response = await hass.services.async_call(
-                    "todo", "get_items", 
-                    {"entity_id": todo_list, "status": "needs_action"},
-                    blocking=True,
-                    return_response=True
-                )
-                
-                if response and todo_list in response:
+            """Reconcile Bring! items with Amazon Todo in both directions."""
+            async with reconcile_lock:
+                if not coordinator.data:
+                    return
+                bring_names = list(coordinator.data.get("items", []))
+
+                try:
+                    response = await hass.services.async_call(
+                        "todo",
+                        "get_items",
+                        {"entity_id": todo_list, "status": "needs_action"},
+                        blocking=True,
+                        return_response=True,
+                    )
+
+                    if not response or todo_list not in response:
+                        return
+
                     amazon_items = response[todo_list].get("items", [])
-                    
-                    items_to_remove = []
-                    items_to_add = bring_names.copy()
-                    
-                    for a_item in amazon_items:
-                        s = a_item.get("summary", "").strip()
-                        matched_bring_item = None
-                        for b_item in items_to_add:
-                            if is_item_match(s, b_item):
-                                matched_bring_item = b_item
-                                break
-                                
-                        if matched_bring_item:
-                            items_to_add.remove(matched_bring_item)
+                    amazon_summaries = [
+                        str(a_item.get("summary", "")).strip()
+                        for a_item in amazon_items
+                        if str(a_item.get("summary", "")).strip()
+                    ]
+
+                    plan = compute_reconcile_plan(
+                        amazon_summaries=amazon_summaries,
+                        bring_names=bring_names,
+                        prev_amazon_summaries=reconcile_state["prev_amazon"],
+                        prev_bring_names=reconcile_state["prev_bring"],
+                        initialized=bool(reconcile_state["initialized"]),
+                    )
+
+                    failed_imports: set[str] = set()
+                    imported_any = False
+                    for item in plan["import_to_bring"]:
+                        ok = await sync_text_to_bring(
+                            item,
+                            op_override="TO_PURCHASE",
+                            refresh=False,
+                            action_label="todo_import",
+                        )
+                        if ok:
+                            imported_any = True
                         else:
-                            items_to_remove.append(s)
-                            
-                    for item in items_to_remove:
-                        await hass.services.async_call("todo", "remove_item", {"entity_id": todo_list, "item": item})
-                        
-                    for item in items_to_add:
-                        await hass.services.async_call("todo", "add_item", {"entity_id": todo_list, "item": item})
-                        
-                    if items_to_remove or items_to_add:
-                        _LOGGER.info("Reconciled Amazon list %s: Removed %s, Added %s", todo_list, len(items_to_remove), len(items_to_add))
-            except Exception as e:
-                _LOGGER.error("Error reconciling Amazon Todo list: %s", str(e))
+                            failed_imports.add(item)
+
+                    if imported_any:
+                        await coordinator.async_refresh()
+                        bring_names = list((coordinator.data or {}).get("items", []))
+
+                    for item in plan["remove_from_amazon"]:
+                        await hass.services.async_call(
+                            "todo", "remove_item", {"entity_id": todo_list, "item": item}
+                        )
+
+                    for item in plan["add_to_amazon"]:
+                        await hass.services.async_call(
+                            "todo", "add_item", {"entity_id": todo_list, "item": item}
+                        )
+
+                    removed_set = set(plan["remove_from_amazon"])
+                    final_amazon = [
+                        s
+                        for s in amazon_summaries
+                        if s not in removed_set and s not in failed_imports
+                    ] + list(plan["add_to_amazon"])
+                    reconcile_state["prev_bring"] = list(bring_names)
+                    reconcile_state["prev_amazon"] = final_amazon
+                    reconcile_state["initialized"] = True
+
+                    if (
+                        plan["import_to_bring"]
+                        or plan["remove_from_amazon"]
+                        or plan["add_to_amazon"]
+                    ):
+                        _LOGGER.info(
+                            "Reconciled %s: ImportedToBring=%s, RemovedFromAmazon=%s, AddedToAmazon=%s",
+                            todo_list,
+                            len(plan["import_to_bring"]) - len(failed_imports),
+                            len(plan["remove_from_amazon"]),
+                            len(plan["add_to_amazon"]),
+                        )
+                except Exception as e:
+                    _LOGGER.error("Error reconciling Amazon Todo list: %s", str(e))
+
+        def schedule_debounced_reconcile() -> None:
+            handles = (
+                hass.data.get(DOMAIN, {}).get(entry.entry_id, {}).get("debounce_handles")
+            )
+            old_handle = pending_debounce[0]
+            if old_handle is not None:
+                old_handle.cancel()
+                if handles is not None and old_handle in handles:
+                    handles.remove(old_handle)
+
+            def _fire() -> None:
+                pending_debounce[0] = None
+                if handles is not None and new_handle in handles:
+                    handles.remove(new_handle)
+                hass.async_create_task(reconcile_amazon_todo())
+
+            new_handle = hass.loop.call_later(TODO_RECONCILE_DEBOUNCE_SECONDS, _fire)
+            pending_debounce[0] = new_handle
+            if handles is not None:
+                handles.append(new_handle)
+
+        async def todo_state_changed_listener(event: Event) -> None:
+            new_state = event.data.get("new_state")
+            if not new_state or new_state.state in ("unavailable", "unknown"):
+                return
+            schedule_debounced_reconcile()
 
         def on_coordinator_update():
             hass.async_create_task(reconcile_amazon_todo())
 
         remove_coord_listener = coordinator.async_add_listener(on_coordinator_update)
-        hass.data[DOMAIN][entry.entry_id]["listeners"].append(remove_coord_listener)
+        remove_todo_listener = async_track_state_change_event(
+            hass, [todo_list], todo_state_changed_listener
+        )
+        hass.data[DOMAIN][entry.entry_id]["listeners"].extend(
+            [remove_coord_listener, remove_todo_listener]
+        )
+        # Initialize baseline snapshot immediately so changes after boot/reload trigger 2-way import
+        hass.async_create_task(reconcile_amazon_todo())
 
     # Listen for options updates (device/list changes in UI)
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
@@ -275,6 +432,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         data = hass.data[DOMAIN].pop(entry.entry_id)
+        for handle in data.get("debounce_handles", []):
+            handle.cancel()
         # Remove listeners
         for listener in data.get("listeners", []):
             listener()

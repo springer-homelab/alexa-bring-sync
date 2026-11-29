@@ -1,5 +1,5 @@
 {
-  "schema_version": 2026090901,
+  "schema_version": 2026112901,
   "grocery_adjectives": [
     "alkoholfrei",
     "alkoholfreie",
@@ -179,7 +179,12 @@
     "zuckerfreie",
     "zuckerfreien",
     "zuckerfreier",
-    "zuckerfreies"
+    "zuckerfreies",
+    "frisch",
+    "tiefgekühlt",
+    "tiefkuehl",
+    "tiefkühl",
+    "tk"
   ],
   "compound_prefixes": [
     "alu",
@@ -898,15 +903,15 @@
       "Sprite"
     ],
     "mezzo mix": [
-      "Spezi",
+      "Limonade",
       "Mezzo Mix"
     ],
     "schwip schwap": [
-      "Spezi",
+      "Limonade",
       "Schwip Schwap"
     ],
     "paulaner spezi": [
-      "Spezi",
+      "Limonade",
       "Paulaner Spezi"
     ],
     "bionade": [
@@ -954,19 +959,19 @@
       "Effect"
     ],
     "hohes c": [
-      "Saft",
+      "Fruchtsaft",
       "Hohes C"
     ],
     "granini": [
-      "Saft",
+      "Fruchtsaft",
       "Granini"
     ],
     "valensina": [
-      "Saft",
+      "Fruchtsaft",
       "Valensina"
     ],
     "amecke": [
-      "Saft",
+      "Fruchtsaft",
       "Amecke"
     ],
     "innocent": [
@@ -1026,7 +1031,7 @@
       "Yogi Tea"
     ],
     "oatly": [
-      "Hafermilch",
+      "Milch",
       "Oatly"
     ],
     "ritter sport": [
@@ -1042,35 +1047,35 @@
       "Lindt"
     ],
     "ferrero rocher": [
-      "Pralinen",
+      "Schokolade",
       "Ferrero Rocher"
     ],
     "mon cheri": [
-      "Pralinen",
+      "Schokolade",
       "Mon Chéri"
     ],
     "mon chéri": [
-      "Pralinen",
+      "Schokolade",
       "Mon Chéri"
     ],
     "kinder bueno": [
-      "Schokoriegel",
+      "Schokolade",
       "Kinder Bueno"
     ],
     "kinder riegel": [
-      "Schokoriegel",
+      "Schokolade",
       "Kinder Riegel"
     ],
     "kinder country": [
-      "Schokoriegel",
+      "Schokolade",
       "Kinder Country"
     ],
     "kinder pingui": [
-      "Milchschnitte",
+      "Dessert",
       "Kinder Pingui"
     ],
     "kinder maxi king": [
-      "Milchschnitte",
+      "Dessert",
       "Kinder Maxi King"
     ],
     "kinder schokolade": [
@@ -1078,19 +1083,19 @@
       "Kinder Schokolade"
     ],
     "raffaello": [
-      "Pralinen",
+      "Schokolade",
       "Raffaello"
     ],
     "giotto": [
-      "Pralinen",
+      "Schokolade",
       "Giotto"
     ],
     "nutella": [
-      "Nutella",
+      "Nougatcreme",
       ""
     ],
     "duplo": [
-      "Schokoriegel",
+      "Schokolade",
       "Duplo"
     ],
     "hanuta": [
@@ -1098,7 +1103,7 @@
       "Hanuta"
     ],
     "toffifee": [
-      "Pralinen",
+      "Schokolade",
       "Toffifee"
     ],
     "knoppers": [
@@ -1106,35 +1111,35 @@
       "Knoppers"
     ],
     "haribo": [
-      "Gummibärchen",
+      "Süssigkeiten",
       "Haribo"
     ],
     "katjes": [
-      "Gummibärchen",
+      "Süssigkeiten",
       "Katjes"
     ],
     "trolli": [
-      "Gummibärchen",
+      "Süssigkeiten",
       "Trolli"
     ],
     "nimm 2": [
-      "Bonbons",
+      "Süssigkeiten",
       "Nimm 2"
     ],
     "pringles": [
-      "Chips",
+      "Pommes Chips",
       "Pringles"
     ],
     "funny frisch": [
-      "Chips",
+      "Pommes Chips",
       "Funny-Frisch"
     ],
     "funny-frisch": [
-      "Chips",
+      "Pommes Chips",
       "Funny-Frisch"
     ],
     "chio": [
-      "Chips",
+      "Pommes Chips",
       "Chio"
     ],
     "prinzenrolle": [
@@ -1146,27 +1151,27 @@
       "Oreo"
     ],
     "kitkat": [
-      "Schokoriegel",
+      "Schokolade",
       "KitKat"
     ],
     "twix": [
-      "Schokoriegel",
+      "Schokolade",
       "Twix"
     ],
     "snickers": [
-      "Schokoriegel",
+      "Schokolade",
       "Snickers"
     ],
     "mars": [
-      "Schokoriegel",
+      "Schokolade",
       "Mars"
     ],
     "bounty": [
-      "Schokoriegel",
+      "Schokolade",
       "Bounty"
     ],
     "m&ms": [
-      "Schokolinsen",
+      "Süssigkeiten",
       "M&Ms"
     ],
     "tempo": [
@@ -1174,11 +1179,11 @@
       "Tempo"
     ],
     "zewa": [
-      "Küchenrollen",
+      "Haushaltspapier",
       "Zewa"
     ],
     "hakle": [
-      "Toilettenpapier",
+      "WC-Papier",
       "Hakle"
     ],
     "pampers": [
@@ -1214,23 +1219,23 @@
       "Fairy"
     ],
     "somat": [
-      "Spülmaschinentabs",
+      "Geschirrtabs",
       "Somat"
     ],
     "finish": [
-      "Spülmaschinentabs",
+      "Geschirrtabs",
       "Finish"
     ],
     "calgon": [
-      "Wasserenthärter",
+      "Waschmittel",
       "Calgon"
     ],
     "meister proper": [
-      "Allzweckreiniger",
+      "Putzmittel",
       "Meister Proper"
     ],
     "sagrotan": [
-      "Desinfektionsmittel",
+      "Putzmittel",
       "Sagrotan"
     ],
     "head & shoulders": [
@@ -1318,11 +1323,11 @@
       "Yfood"
     ],
     "alpro": [
-      "Hafermilch",
+      "Milch",
       "Alpro"
     ],
     "vly": [
-      "Hafermilch",
+      "Milch",
       "Vly"
     ],
     "beyond meat": [
@@ -1350,15 +1355,15 @@
       "Merci"
     ],
     "werthers echte": [
-      "Bonbons",
+      "Süssigkeiten",
       "Werther's Original"
     ],
     "werther's original": [
-      "Bonbons",
+      "Süssigkeiten",
       "Werther's Original"
     ],
     "skittles": [
-      "Bonbons",
+      "Süssigkeiten",
       "Skittles"
     ],
     "maltesers": [
@@ -1366,31 +1371,31 @@
       "Maltesers"
     ],
     "celebrations": [
-      "Pralinen",
+      "Schokolade",
       "Celebrations"
     ],
     "doritos": [
-      "Chips",
+      "Pommes Chips",
       "Doritos"
     ],
     "lays": [
-      "Chips",
+      "Pommes Chips",
       "Lay's"
     ],
     "lay's": [
-      "Chips",
+      "Pommes Chips",
       "Lay's"
     ],
     "pom-bär": [
-      "Chips",
+      "Pommes Chips",
       "Pom-Bär"
     ],
     "pombär": [
-      "Chips",
+      "Pommes Chips",
       "Pom-Bär"
     ],
     "crunchips": [
-      "Chips",
+      "Pommes Chips",
       "Crunchips"
     ],
     "frosch": [
@@ -1398,11 +1403,11 @@
       "Frosch"
     ],
     "denkmit": [
-      "Reinigungsmittel",
+      "Putzmittel",
       "Denkmit"
     ],
     "domol": [
-      "Reinigungsmittel",
+      "Putzmittel",
       "Domol"
     ]
   },
@@ -1536,20 +1541,20 @@
       ""
     ],
     "haferdrink": [
-      "Hafermilch",
-      ""
+      "Milch",
+      "Haferdrink"
     ],
     "sojadrink": [
       "Sojamilch",
       ""
     ],
     "mandeldrink": [
-      "Mandelmilch",
-      ""
+      "Milch",
+      "Mandeldrink"
     ],
     "reisdrink": [
-      "Reismilch",
-      ""
+      "Milch",
+      "Reisdrink"
     ],
     "kokosdrink": [
       "Kokosmilch",
@@ -1584,8 +1589,8 @@
       ""
     ],
     "vogerlsalat": [
-      "Feldsalat",
-      ""
+      "Salat",
+      "Feldsalat"
     ],
     "möhren": [
       "Karotten",
@@ -1604,12 +1609,12 @@
       ""
     ],
     "blaukraut": [
-      "Rotkohl",
-      ""
+      "Kohl",
+      "Rotkohl"
     ],
     "rotkraut": [
-      "Rotkohl",
-      ""
+      "Kohl",
+      "Rotkohl"
     ],
     "champignons": [
       "Pilze",
@@ -1652,23 +1657,23 @@
       ""
     ],
     "küchenrolle": [
-      "Küchenrollen",
+      "Haushaltspapier",
       ""
     ],
     "küchentücher": [
-      "Küchenrollen",
+      "Haushaltspapier",
       ""
     ],
     "kuechenrolle": [
-      "Küchenrollen",
+      "Haushaltspapier",
       ""
     ],
     "haushaltsrolle": [
-      "Küchenrollen",
+      "Haushaltspapier",
       ""
     ],
     "haushaltstücher": [
-      "Küchenrollen",
+      "Haushaltspapier",
       ""
     ],
     "taschentücher": [
@@ -1708,11 +1713,11 @@
       ""
     ],
     "spülmaschinensalz": [
-      "Regeneriersalz",
+      "Geschirrsalz",
       ""
     ],
     "regeneriersalz": [
-      "Regeneriersalz",
+      "Geschirrsalz",
       ""
     ],
     "alufolie": [
@@ -1736,11 +1741,11 @@
       ""
     ],
     "speisestärke": [
-      "Stärke",
+      "Speisestärke",
       ""
     ],
     "mondamin": [
-      "Stärke",
+      "Speisestärke",
       ""
     ],
     "puderzucker": [
@@ -1749,6 +1754,10 @@
     ],
     "staubzucker": [
       "Puderzucker",
+      ""
+    ],
+    "passierte tomaten": [
+      "Dosentomaten",
       ""
     ]
   },
@@ -1775,9 +1784,9 @@
     "kase": "Käse",
     "schokolade": "Schokolade",
     "chips": "Pommes Chips",
-    "saft": "Saft",
-    "säfte": "Saft",
-    "saefte": "Saft",
+    "saft": "Fruchtsaft",
+    "säfte": "Fruchtsaft",
+    "saefte": "Fruchtsaft",
     "tee": "Tee",
     "tees": "Tee",
     "öl": "Öl",
@@ -1812,9 +1821,9 @@
     "croutons": "Suppe",
     "maultaschen": "Nudeln",
     "taschen": "Nudeln",
-    "sauce": "Pasta Sauce",
-    "soße": "Pasta Sauce",
-    "sosse": "Pasta Sauce",
+    "sauce": "Tomatensauce",
+    "soße": "Tomatensauce",
+    "sosse": "Tomatensauce",
     "tomatensoße": "Tomatensauce",
     "tomatensosse": "Tomatensauce",
     "tomatensauce": "Tomatensauce",
@@ -1978,7 +1987,19 @@
     "zuckerstreusel": "Backpulver",
     "schokostreusel": "Backpulver",
     "pudding": "Dessert",
-    "puddingpulver": "Dessert"
+    "puddingpulver": "Dessert",
+    "skyr": "Joghurt",
+    "orangensaft": "Orangensaft",
+    "apfelsaft": "Apfelsaft",
+    "apfelschorle": "Apfelsaft",
+    "hummus": "Dip",
+    "hackfleisch": "Hackfleisch",
+    "hähnchenbrustfilet": "Pouletbrüstli",
+    "putenbrustfilet": "Pouletbrüstli",
+    "brustfilet": "Pouletbrüstli",
+    "flaschenbürste": "Schwamm",
+    "spülbürste": "Schwamm",
+    "klobürste": "Schwamm"
   },
   "compound_protected_items": [
     "apfelsaft",
@@ -2032,5 +2053,230 @@
     "walnuesse",
     "walnuss",
     "walnüsse"
-  ]
+  ],
+  "bare_container_units": [
+    "becher",
+    "beutel",
+    "bund",
+    "dose",
+    "dosen",
+    "flasche",
+    "flaschen",
+    "karton",
+    "kasten",
+    "kiste",
+    "kisten",
+    "kästen",
+    "netz",
+    "packung",
+    "packungen",
+    "paket",
+    "pakete",
+    "rolle",
+    "rollen",
+    "sack",
+    "schale",
+    "sixpack",
+    "tafel",
+    "tafeln",
+    "träger",
+    "tube",
+    "tuben",
+    "tüte",
+    "tüten"
+  ],
+  "variant_post_modifiers": [
+    "alpenmilch",
+    "alt",
+    "barista",
+    "chili",
+    "classic",
+    "diavola",
+    "erdbeer",
+    "extra",
+    "fein",
+    "funghi",
+    "grob",
+    "haselnuss",
+    "hawaii",
+    "himbeer",
+    "jung",
+    "kirsch",
+    "klassik",
+    "knoblauch",
+    "kräuter",
+    "light",
+    "margherita",
+    "marzipan",
+    "medium",
+    "mild",
+    "mittelalt",
+    "natur",
+    "nougat",
+    "paprika",
+    "prosciutto",
+    "salami",
+    "schoko",
+    "sensitive",
+    "speciale",
+    "speziale",
+    "still",
+    "stracciatella",
+    "tonno",
+    "ungesüßt",
+    "vanille",
+    "vollmilch",
+    "würzig",
+    "zartbitter",
+    "zero"
+  ],
+  "product_post_modifiers": {
+    "frischkäse": [
+      "chili",
+      "fein",
+      "grob",
+      "knoblauch",
+      "kräuter",
+      "light",
+      "mild",
+      "natur",
+      "paprika",
+      "schnittlauch"
+    ],
+    "frischkase": [
+      "chili",
+      "fein",
+      "grob",
+      "knoblauch",
+      "kräuter",
+      "light",
+      "mild",
+      "natur",
+      "paprika",
+      "schnittlauch"
+    ],
+    "quark": [
+      "kräuter",
+      "mager",
+      "natur",
+      "vanille"
+    ],
+    "speisequark": [
+      "kräuter",
+      "mager",
+      "natur",
+      "vanille"
+    ],
+    "joghurt": [
+      "erdbeer",
+      "griechisch",
+      "himbeer",
+      "kirsch",
+      "mild",
+      "natur",
+      "schoko",
+      "stracciatella",
+      "vanille"
+    ],
+    "skyr": [
+      "erdbeer",
+      "himbeer",
+      "kirsch",
+      "natur",
+      "vanille"
+    ],
+    "wasser": [
+      "classic",
+      "klassik",
+      "medium",
+      "naturell",
+      "spritzig",
+      "still"
+    ],
+    "mineralwasser": [
+      "classic",
+      "klassik",
+      "medium",
+      "naturell",
+      "spritzig",
+      "still"
+    ],
+    "pizza": [
+      "diavola",
+      "funghi",
+      "hawaii",
+      "käse",
+      "margherita",
+      "mozzarella",
+      "prosciutto",
+      "salami",
+      "schinken",
+      "speciale",
+      "speziale",
+      "thunfisch",
+      "tonno"
+    ],
+    "schokolade": [
+      "alpenmilch",
+      "haselnuss",
+      "marzipan",
+      "nougat",
+      "nuss",
+      "vollmilch",
+      "weisse",
+      "weiß",
+      "zartbitter"
+    ],
+    "milch": [
+      "barista",
+      "fettarm",
+      "frisch",
+      "haltbar",
+      "ungesüßt"
+    ],
+    "hafermilch": [
+      "barista",
+      "fettarm",
+      "frisch",
+      "haltbar",
+      "ungesüßt"
+    ],
+    "sojamilch": [
+      "barista",
+      "ungesüßt",
+      "vanille"
+    ],
+    "mandelmilch": [
+      "barista",
+      "ungesüßt",
+      "vanille"
+    ],
+    "käse": [
+      "alt",
+      "gerieben",
+      "jung",
+      "mild",
+      "mittelalt",
+      "scheiben",
+      "würzig"
+    ],
+    "gouda": [
+      "alt",
+      "gerieben",
+      "jung",
+      "mild",
+      "mittelalt",
+      "scheiben",
+      "würzig"
+    ],
+    "emmentaler": [
+      "alt",
+      "gerieben",
+      "jung",
+      "mild",
+      "mittelalt",
+      "scheiben",
+      "würzig"
+    ]
+  }
 }

@@ -43,9 +43,9 @@ def test_drogerie_and_household(nlu, german_catalog):
 
 def test_drogerie_icon_and_section_resolution(nlu):
     icon, sec = nlu.resolve_icon_and_section("Klopapier")
-    assert icon == "Toilettenpapier"
-    assert sec == "Haushalt"
+    assert icon == "WC-Papier"
+    assert sec == "Pflege & Gesundheit"
 
     icon, sec = nlu.resolve_icon_and_section("Spülmaschinentabs")
     assert icon == "Geschirrtabs"
-    assert sec == "Haushalt"
+    assert sec == "Haushalt & Gesundheit"

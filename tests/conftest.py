@@ -29,6 +29,7 @@ ha_mock_modules = [
     "homeassistant.core",
     "homeassistant.const",
     "homeassistant.config_entries",
+    "homeassistant.exceptions",
     "homeassistant.helpers",
     "homeassistant.helpers.aiohttp_client",
     "homeassistant.helpers.config_validation",
@@ -40,9 +41,16 @@ ha_mock_modules = [
     "homeassistant.components.sensor",
 ]
 
+class MockConfigEntryNotReady(Exception):
+    pass
+
 for mod in ha_mock_modules:
     if mod not in sys.modules:
         sys.modules[mod] = MagicMock()
+
+sys.modules["homeassistant.exceptions"].ConfigEntryNotReady = MockConfigEntryNotReady
+sys.modules["homeassistant.const"].CONF_EMAIL = "email"
+sys.modules["homeassistant.const"].CONF_PASSWORD = "password"
 
 sys.modules["homeassistant.components.sensor"].SensorEntity = MockSensorEntity
 sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = MockCoordinatorEntity

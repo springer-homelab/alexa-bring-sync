@@ -40,7 +40,8 @@ class NLUParsingEngine:
             'fettarm', 'fettarme', 'fettarmer', 'fettarmes', 'fettarmen',
             'nativ', 'native', 'nativer', 'natives', 'nativen',
             'kaltgepresst', 'kaltgepresste', 'kaltgepresster', 'kaltgepresstes', 'kaltgepressten',
-            'regional', 'regionale', 'regionales', 'regionalen', 'asiatische', 'asiatischer', 'asiatischen'
+            'regional', 'regionale', 'regionales', 'regionalen', 'asiatische', 'asiatischer', 'asiatischen',
+            'tk', 'tiefkühl', 'tiefkuehl', 'tiefgekühlt', 'frisch'
         ]))
         
         self.compound_prefixes = set(vocab.get('compound_prefixes', [
@@ -206,38 +207,38 @@ class NLUParsingEngine:
             'apollinaris': ('Mineralwasser', 'Apollinaris'), 'black forest': ('Wasser', 'Black Forest'),
             'coca cola': ('Cola', 'Coca-Cola'), 'coca-cola': ('Cola', 'Coca-Cola'), 'coke zero': ('Cola', 'Coke Zero'),
             'coca cola zero': ('Cola', 'Coca-Cola Zero'), 'pepsi': ('Cola', 'Pepsi'), 'pepsi max': ('Cola', 'Pepsi Max'),
-            'fanta': ('Limonade', 'Fanta'), 'sprite': ('Limonade', 'Sprite'), 'mezzo mix': ('Spezi', 'Mezzo Mix'),
-            'schwip schwap': ('Spezi', 'Schwip Schwap'), 'paulaner spezi': ('Spezi', 'Paulaner Spezi'),
+            'fanta': ('Limonade', 'Fanta'), 'sprite': ('Limonade', 'Sprite'), 'mezzo mix': ('Limonade', 'Mezzo Mix'),
+            'schwip schwap': ('Limonade', 'Schwip Schwap'), 'paulaner spezi': ('Limonade', 'Paulaner Spezi'),
             'bionade': ('Limonade', 'Bionade'), 'fritz kola': ('Cola', 'Fritz-Kola'), 'fritz-kola': ('Cola', 'Fritz-Kola'),
             'fritz limo': ('Limonade', 'Fritz Limo'), 'club mate': ('Eistee', 'Club-Mate'), 'mio mio mate': ('Eistee', 'Mio Mio Mate'),
             'red bull': ('Energy Drink', 'Red Bull'), 'monster energy': ('Energy Drink', 'Monster Energy'),
             'monster': ('Energy Drink', 'Monster'), 'rockstar': ('Energy Drink', 'Rockstar'), 'effect': ('Energy Drink', 'Effect'),
-            'hohes c': ('Saft', 'Hohes C'), 'granini': ('Saft', 'Granini'), 'valensina': ('Saft', 'Valensina'),
-            'amecke': ('Saft', 'Amecke'), 'innocent': ('Smoothie', 'Innocent'), 'true fruits': ('Smoothie', 'True Fruits'),
+            'hohes c': ('Fruchtsaft', 'Hohes C'), 'granini': ('Fruchtsaft', 'Granini'), 'valensina': ('Fruchtsaft', 'Valensina'),
+            'amecke': ('Fruchtsaft', 'Amecke'), 'innocent': ('Smoothie', 'Innocent'), 'true fruits': ('Smoothie', 'True Fruits'),
             'lavazza': ('Kaffee', 'Lavazza'), 'dallmayr': ('Kaffee', 'Dallmayr'), 'melitta': ('Kaffee', 'Melitta'),
             'tchibo': ('Kaffee', 'Tchibo'), 'segafredo': ('Kaffee', 'Segafredo'), 'nespresso': ('Kaffeekapseln', 'Nespresso'),
             'senseo': ('Kaffeepads', 'Senseo'), 'dolce gusto': ('Kaffeekapseln', 'Dolce Gusto'),
             'teekanne': ('Tee', 'Teekanne'), 'messmer': ('Tee', 'Meßmer'), 'meßmer': ('Tee', 'Meßmer'),
-            'yogi tea': ('Tee', 'Yogi Tea'), 'oatly': ('Hafermilch', 'Oatly'),
+            'yogi tea': ('Tee', 'Yogi Tea'), 'oatly': ('Milch', 'Oatly'),
             'ritter sport': ('Schokolade', 'Ritter Sport'), 'milka': ('Schokolade', 'Milka'), 'lindt': ('Schokolade', 'Lindt'),
-            'ferrero rocher': ('Pralinen', 'Ferrero Rocher'), 'mon cheri': ('Pralinen', 'Mon Chéri'), 'mon chéri': ('Pralinen', 'Mon Chéri'),
-            'kinder bueno': ('Schokoriegel', 'Kinder Bueno'), 'kinder riegel': ('Schokoriegel', 'Kinder Riegel'),
-            'kinder country': ('Schokoriegel', 'Kinder Country'), 'kinder pingui': ('Milchschnitte', 'Kinder Pingui'),
-            'kinder maxi king': ('Milchschnitte', 'Kinder Maxi King'), 'kinder schokolade': ('Schokolade', 'Kinder Schokolade'),
-            'raffaello': ('Pralinen', 'Raffaello'), 'giotto': ('Pralinen', 'Giotto'), 'nutella': ('Nutella', ''),
-            'duplo': ('Schokoriegel', 'Duplo'), 'hanuta': ('Waffeln', 'Hanuta'), 'toffifee': ('Pralinen', 'Toffifee'),
-            'knoppers': ('Waffeln', 'Knoppers'), 'haribo': ('Gummibärchen', 'Haribo'), 'katjes': ('Gummibärchen', 'Katjes'),
-            'trolli': ('Gummibärchen', 'Trolli'), 'nimm 2': ('Bonbons', 'Nimm 2'), 'pringles': ('Chips', 'Pringles'),
-            'funny frisch': ('Chips', 'Funny-Frisch'), 'funny-frisch': ('Chips', 'Funny-Frisch'), 'chio': ('Chips', 'Chio'),
-            'prinzenrolle': ('Kekse', 'Prinzenrolle'), 'oreo': ('Kekse', 'Oreo'), 'kitkat': ('Schokoriegel', 'KitKat'),
-            'twix': ('Schokoriegel', 'Twix'), 'snickers': ('Schokoriegel', 'Snickers'), 'mars': ('Schokoriegel', 'Mars'),
-            'bounty': ('Schokoriegel', 'Bounty'), 'm&ms': ('Schokolinsen', 'M&Ms'),
-            'tempo': ('Taschentücher', 'Tempo'), 'zewa': ('Küchenrollen', 'Zewa'), 'hakle': ('Toilettenpapier', 'Hakle'),
+            'ferrero rocher': ('Schokolade', 'Ferrero Rocher'), 'mon cheri': ('Schokolade', 'Mon Chéri'), 'mon chéri': ('Schokolade', 'Mon Chéri'),
+            'kinder bueno': ('Schokolade', 'Kinder Bueno'), 'kinder riegel': ('Schokolade', 'Kinder Riegel'),
+            'kinder country': ('Schokolade', 'Kinder Country'), 'kinder pingui': ('Dessert', 'Kinder Pingui'),
+            'kinder maxi king': ('Dessert', 'Kinder Maxi King'), 'kinder schokolade': ('Schokolade', 'Kinder Schokolade'),
+            'raffaello': ('Schokolade', 'Raffaello'), 'giotto': ('Schokolade', 'Giotto'), 'nutella': ('Nougatcreme', ''),
+            'duplo': ('Schokolade', 'Duplo'), 'hanuta': ('Waffeln', 'Hanuta'), 'toffifee': ('Schokolade', 'Toffifee'),
+            'knoppers': ('Waffeln', 'Knoppers'), 'haribo': ('Süssigkeiten', 'Haribo'), 'katjes': ('Süssigkeiten', 'Katjes'),
+            'trolli': ('Süssigkeiten', 'Trolli'), 'nimm 2': ('Süssigkeiten', 'Nimm 2'), 'pringles': ('Pommes Chips', 'Pringles'),
+            'funny frisch': ('Pommes Chips', 'Funny-Frisch'), 'funny-frisch': ('Pommes Chips', 'Funny-Frisch'), 'chio': ('Pommes Chips', 'Chio'),
+            'prinzenrolle': ('Kekse', 'Prinzenrolle'), 'oreo': ('Kekse', 'Oreo'), 'kitkat': ('Schokolade', 'KitKat'),
+            'twix': ('Schokolade', 'Twix'), 'snickers': ('Schokolade', 'Snickers'), 'mars': ('Schokolade', 'Mars'),
+            'bounty': ('Schokolade', 'Bounty'), 'm&ms': ('Süssigkeiten', 'M&Ms'),
+            'tempo': ('Taschentücher', 'Tempo'), 'zewa': ('Haushaltspapier', 'Zewa'), 'hakle': ('WC-Papier', 'Hakle'),
             'pampers': ('Windeln', 'Pampers'), 'persil': ('Waschmittel', 'Persil'), 'ariel': ('Waschmittel', 'Ariel'),
             'spee': ('Waschmittel', 'Spee'), 'perwoll': ('Waschmittel', 'Perwoll'), 'lenor': ('Weichspüler', 'Lenor'),
-            'pril': ('Spülmittel', 'Pril'), 'fairy': ('Spülmittel', 'Fairy'), 'somat': ('Spülmaschinentabs', 'Somat'),
-            'finish': ('Spülmaschinentabs', 'Finish'), 'calgon': ('Wasserenthärter', 'Calgon'),
-            'meister proper': ('Allzweckreiniger', 'Meister Proper'), 'sagrotan': ('Desinfektionsmittel', 'Sagrotan'),
+            'pril': ('Spülmittel', 'Pril'), 'fairy': ('Spülmittel', 'Fairy'), 'somat': ('Geschirrtabs', 'Somat'),
+            'finish': ('Geschirrtabs', 'Finish'), 'calgon': ('Waschmittel', 'Calgon'),
+            'meister proper': ('Putzmittel', 'Meister Proper'), 'sagrotan': ('Putzmittel', 'Sagrotan'),
             'head & shoulders': ('Shampoo', 'Head & Shoulders'), 'schauma': ('Shampoo', 'Schauma'),
             'colgate': ('Zahnpasta', 'Colgate'), 'blend-a-med': ('Zahnpasta', 'Blend-a-med'),
             'sensodyne': ('Zahnpasta', 'Sensodyne'), 'elmex': ('Zahnpasta', 'Elmex'), 'gillette': ('Rasierklingen', 'Gillette')
@@ -250,6 +251,7 @@ class NLUParsingEngine:
             'geriebener gouda': ('Käse', 'Gouda gerieben'), 'geriebener mozzarella': ('Mozzarella', 'gerieben'),
             'geriebener parmesan': ('Parmesan', 'gerieben'), 'toastbrot': ('Toast', ''),
             'spülmaschinentabs': ('Geschirrtabs', ''), 'geschirrspültabs': ('Geschirrtabs', ''),
+            'spülmaschinensalz': ('Geschirrsalz', ''), 'regeneriersalz': ('Geschirrsalz', ''),
             'müllbeutel': ('Müllsäcke', ''), 'mülltüten': ('Müllsäcke', ''),
             'paniermehl': ('Semmelbrösel', ''), 'gehackte tomaten': ('Dosentomaten', ''),
             'passierte tomaten': ('Dosentomaten', ''),
@@ -266,15 +268,19 @@ class NLUParsingEngine:
         
         self.cat_head_nouns = vocab.get('cat_head_nouns', {
             'kekse': 'Kekse', 'keks': 'Kekse', 'cookies': 'Kekse', 'cookie': 'Kekse',
-            'joghurt': 'Joghurt', 'joghurts': 'Joghurt', 'milch': 'Milch', 'butter': 'Butter',
+            'joghurt': 'Joghurt', 'joghurts': 'Joghurt', 'skyr': 'Joghurt', 'milch': 'Milch', 'butter': 'Butter',
             'brot': 'Brot', 'brote': 'Brot', 'brötchen': 'Brötchen', 'broetchen': 'Brötchen', 'semmeln': 'Brötchen', 'wecken': 'Brötchen',
             'mehl': 'Mehl', 'nudeln': 'Nudeln', 'spaghetti': 'Spaghetti', 'penne': 'Penne',
             'käse': 'Käse', 'kase': 'Käse', 'schokolade': 'Schokolade', 'chips': 'Pommes Chips',
-            'saft': 'Saft', 'säfte': 'Saft', 'saefte': 'Saft', 'tee': 'Tee', 'tees': 'Tee',
+            'saft': 'Fruchtsaft', 'säfte': 'Fruchtsaft', 'saefte': 'Fruchtsaft',
+            'orangensaft': 'Orangensaft', 'apfelsaft': 'Apfelsaft', 'apfelschorle': 'Apfelsaft',
+            'tee': 'Tee', 'tees': 'Tee',
             'öl': 'Öl', 'oel': 'Öl', 'speiseöl': 'Öl', 'speiseoel': 'Öl',
             'marmelade': 'Konfitüre', 'konfitüre': 'Konfitüre', 'konfituere': 'Konfitüre',
             'müsli': 'Müesli', 'muesli': 'Müesli', 'essig': 'Essig', 'senf': 'Senf', 'ketchup': 'Ketchup',
-            'quark': 'Quark', 'sahne': 'Rahm', 'schlagsahne': 'Rahm', 'reis': 'Reis', 'fleisch': 'Fleisch',
+            'hummus': 'Dip',
+            'quark': 'Quark', 'sahne': 'Rahm', 'schlagsahne': 'Rahm', 'reis': 'Reis',
+            'hackfleisch': 'Hackfleisch', 'fleisch': 'Fleisch',
             'wurst': 'Wurst', 'würstchen': 'Wurst', 'wuerstchen': 'Wurst', 'schinken': 'Schinken',
             'aufschnitt': 'Aufschnitt',
             'brezel': 'Brezeln', 'brezeln': 'Brezeln',
@@ -303,6 +309,7 @@ class NLUParsingEngine:
             'zucchini': 'Zucchetti', 'aubergine': 'Aubergine', 'auberginen': 'Aubergine',
             'salat': 'Salat', 'pilze': 'Pilze', 'pilz': 'Pilze', 'champignons': 'Pilze',
             'hähnchen': 'Poulet', 'haehnchen': 'Poulet', 'hühnchen': 'Poulet', 'hähnchenbrust': 'Pouletbrüstli',
+            'hähnchenbrustfilet': 'Pouletbrüstli', 'putenbrustfilet': 'Pouletbrüstli', 'brustfilet': 'Pouletbrüstli',
             'putenbrust': 'Pouletbrüstli', 'schnitzel': 'Schnitzel', 'steak': 'Steak', 'lachs': 'Lachs', 'thunfisch': 'Thunfisch',
             'fisch': 'Fisch', 'garnelen': 'Garnelen', 'fischstäbchen': 'Fischstäbli',
             'croissant': 'Gipfeli', 'croissants': 'Gipfeli', 'plätzchen': 'Guetzli', 'plaetzchen': 'Guetzli',
@@ -312,6 +319,7 @@ class NLUParsingEngine:
             'taschentücher': 'Taschentücher', 'taschentuecher': 'Taschentücher',
             'zahnpasta': 'Zahnpasta', 'zahnbürste': 'Zahnbürsten', 'zahnbürsten': 'Zahnbürsten',
             'duschgel': 'Duschmittel', 'shampoo': 'Shampoo', 'seife': 'Seife',
+            'flaschenbürste': 'Schwamm', 'spülbürste': 'Schwamm', 'klobürste': 'Schwamm',
             'spülmittel': 'Spülmittel', 'waschmittel': 'Waschmittel', 'geschirrtabs': 'Geschirrtabs',
             'putzmittel': 'Putzmittel', 'weichspüler': 'Weichspüler',
             'hundefutter': 'Hundefutter', 'katzenfutter': 'Katzenfutter', 'vogelfutter': 'Vogelfutter',
@@ -398,6 +406,39 @@ class NLUParsingEngine:
         self.known_grain_nouns = {
             'spaghetti', 'nudeln', 'penne', 'brot', 'toast', 'mehl', 'reis', 'grieß', 'haferflocken', 'brötchen', 'kekse', 'waffeln', 'teig', 'wraps'
         }
+        self.bare_container_units = set(vocab.get('bare_container_units', [
+            'kasten', 'kästen', 'kiste', 'kisten', 'packung', 'packungen', 'paket', 'pakete',
+            'flasche', 'flaschen', 'dose', 'dosen', 'bund', 'beutel', 'tüte', 'tüten',
+            'becher', 'tafel', 'tafeln', 'tube', 'tuben', 'rolle', 'rollen',
+            'karton', 'schale', 'netz', 'sack', 'sixpack', 'träger'
+        ]))
+        self.variant_post_modifiers = set(vocab.get('variant_post_modifiers', [
+            'salami', 'margherita', 'prosciutto', 'diavola', 'funghi', 'tonno', 'hawaii',
+            'speziale', 'speciale', 'natur', 'vanille', 'schoko', 'erdbeer', 'himbeer',
+            'kirsch', 'stracciatella', 'alpenmilch', 'vollmilch', 'zartbitter', 'marzipan',
+            'haselnuss', 'nougat', 'kräuter', 'knoblauch', 'paprika', 'chili', 'klassik',
+            'classic', 'zero', 'light', 'medium', 'still', 'ungesüßt', 'barista', 'mild',
+            'würzig', 'jung', 'mittelalt', 'alt', 'fein', 'grob', 'extra', 'sensitive'
+        ]))
+        self.product_post_modifiers = vocab.get('product_post_modifiers', {
+            'frischkäse': {'kräuter', 'knoblauch', 'natur', 'schnittlauch', 'paprika', 'chili', 'fein', 'grob', 'mild', 'light'},
+            'frischkase': {'kräuter', 'knoblauch', 'natur', 'schnittlauch', 'paprika', 'chili', 'fein', 'grob', 'mild', 'light'},
+            'quark': {'kräuter', 'natur', 'mager', 'vanille'},
+            'speisequark': {'kräuter', 'natur', 'mager', 'vanille'},
+            'joghurt': {'natur', 'vanille', 'schoko', 'erdbeer', 'himbeer', 'kirsch', 'stracciatella', 'mild', 'griechisch'},
+            'skyr': {'natur', 'vanille', 'erdbeer', 'himbeer', 'kirsch'},
+            'wasser': {'still', 'medium', 'classic', 'klassik', 'spritzig', 'naturell'},
+            'mineralwasser': {'still', 'medium', 'classic', 'klassik', 'spritzig', 'naturell'},
+            'pizza': {'salami', 'margherita', 'prosciutto', 'diavola', 'funghi', 'tonno', 'hawaii', 'speziale', 'speciale', 'thunfisch', 'schinken', 'käse', 'mozzarella'},
+            'schokolade': {'alpenmilch', 'vollmilch', 'zartbitter', 'nuss', 'haselnuss', 'nougat', 'marzipan', 'weiß', 'weisse'},
+            'milch': {'barista', 'ungesüßt', 'fettarm', 'frisch', 'haltbar'},
+            'hafermilch': {'barista', 'ungesüßt', 'fettarm', 'frisch', 'haltbar'},
+            'sojamilch': {'barista', 'ungesüßt', 'vanille'},
+            'mandelmilch': {'barista', 'ungesüßt', 'vanille'},
+            'käse': {'jung', 'mittelalt', 'alt', 'mild', 'würzig', 'gerieben', 'scheiben'},
+            'gouda': {'jung', 'mittelalt', 'alt', 'mild', 'würzig', 'gerieben', 'scheiben'},
+            'emmentaler': {'jung', 'mittelalt', 'alt', 'mild', 'würzig', 'gerieben', 'scheiben'},
+        })
 
     async def async_update_vocab(self, session, cache_dir: str):
         """Fetch updated vocab from GitHub if cache is older than 24 hours."""
@@ -610,6 +651,7 @@ class NLUParsingEngine:
 
         t = re.sub(r'\b(\d{1,4}00)\s+(\d{1,2})\b', lambda m: str(int(m.group(1)) + int(m.group(2))), t)
         t = re.sub(r'(?<=\d)\s*(?:komma|punkt|,)\s*(?=\d)', '.', t, flags=re.IGNORECASE)
+        t = re.sub(r'\b(\d+(?:[.,]\d+)?)\s*(?:x|mal)\s+(?=[a-zA-ZäöüÄÖÜß])', r'\1 ', t, flags=re.IGNORECASE)
 
         t = re.sub(r'\bdoktor\s+oetker\b', 'Dr. Oetker', t, flags=re.IGNORECASE)
         t = re.sub(r'\bdr\s+oetker\b', 'Dr. Oetker', t, flags=re.IGNORECASE)
@@ -688,6 +730,13 @@ class NLUParsingEngine:
     def extract_specification(self, text: str) -> tuple[str, str]:
         t = text.strip()
         t = re.sub(r'^(?:die|das|der|den|dem|des|ein|eine|einen|einem|einer)\s+', '', t, flags=re.IGNORECASE).strip()
+
+        pattern_er_pack = r'^\s*(\d+er\s+pack(?:ung(?:en)?|s)?)\s+(?:von\s+(?:den|der|dem|meinen)?\s*)?([a-zA-ZäöüÄÖÜß].+)$'
+        m_er = re.match(pattern_er_pack, t, re.IGNORECASE)
+        if m_er:
+            spec = re.sub(r'pack', 'Pack', m_er.group(1).strip(), flags=re.IGNORECASE)
+            name = re.sub(r'^(?:die|das|der|den|dem|des|ein|eine|einen|einem|einer)\s+', '', m_er.group(2).strip(), flags=re.IGNORECASE).strip()
+            return name, spec
 
         pattern_unit = rf'^\s*(\d+(?:[.,]\d+)?\s*(?:{self.units_pattern}))\s+(?:von\s+(?:den|der|dem|meinen)?\s*)?(.+)$'
         m = re.match(pattern_unit, t, re.IGNORECASE)
@@ -832,6 +881,19 @@ class NLUParsingEngine:
         return any(k == tok or k.startswith(tok + ' ') for k in self.brand_map.keys()) or tok in self.unambiguous_brand_categories or tok in ['cola', 'fanta', 'sprite', 'spezi', 'bier', 'wasser']
 
     def is_brand_extension(self, words: list[str], i: int) -> tuple[int, str]:
+        consumed, phrase = self._match_base_brand_extension(words, i)
+        if consumed > 0 and i + consumed < len(words):
+            extra_tok = words[i + consumed].lower().strip()
+            if (
+                extra_tok in self.variant_post_modifiers
+                and not self.is_brand_token(extra_tok)
+                and not re.match(r'^\d', extra_tok)
+                and extra_tok not in self.units_list
+            ):
+                return consumed + 1, f"{phrase} {words[i + consumed]}"
+        return consumed, phrase
+
+    def _match_base_brand_extension(self, words: list[str], i: int) -> tuple[int, str]:
         w_low = words[i].lower().strip()
 
         if i + 4 < len(words):
@@ -907,6 +969,9 @@ class NLUParsingEngine:
             return True
 
         if low2 in self.dependent_suffixes:
+            return True
+
+        if low1 in self.product_post_modifiers and low2 in self.product_post_modifiers[low1]:
             return True
 
         is_distinct = any(cat.lower() == low2 or cat.lower().replace(" ", "") == low2 for cat in catalog_names)
@@ -1007,6 +1072,33 @@ class NLUParsingEngine:
                         results.append(f"{w}")
                     break
 
+            if (
+                i + 2 < len(words)
+                and re.match(r'^\d+er$', w_low)
+                and words[i + 1].lower() in {'pack', 'packs', 'packung', 'packungen'}
+            ):
+                rem_phrase = " ".join(words[i + 2:])
+                rem_phrase = re.sub(r'^(?:von\s+(?:den|der|dem|des|meinen|meiner|die|das)?\s*)', '', rem_phrase, flags=re.IGNORECASE).strip()
+                sub_parsed = self.smart_split_consecutive(rem_phrase, catalog_names)
+                if sub_parsed:
+                    results.append(f"{w} {words[i+1]} {sub_parsed[0]}")
+                    results.extend(sub_parsed[1:])
+                    break
+
+            if (
+                i + 1 < len(words)
+                and w_low in self.bare_container_units
+                and not re.match(r'^\d', words[i + 1].lower())
+                and words[i + 1].lower() not in self.units_list
+            ):
+                rem_phrase = " ".join(words[i + 1:])
+                rem_phrase = re.sub(r'^(?:von\s+(?:den|der|dem|des|meinen|meiner|die|das)?\s*)', '', rem_phrase, flags=re.IGNORECASE).strip()
+                sub_parsed = self.smart_split_consecutive(rem_phrase, catalog_names)
+                if sub_parsed:
+                    results.append(f"1 {w} {sub_parsed[0]}")
+                    results.extend(sub_parsed[1:])
+                    break
+
             consumed, brand_phrase = self.is_brand_extension(words, i)
             if consumed > 0:
                 rem = words[i+consumed:]
@@ -1087,6 +1179,10 @@ class NLUParsingEngine:
         if len(words) == 2:
             w1_low = words[0].lower()
             w2_low = words[1].lower()
+            if w1_low == 'tk':
+                return f"TK {words[1].capitalize()}"
+            if w1_low in self.product_post_modifiers and w2_low in self.product_post_modifiers[w1_low]:
+                return f"{words[0].capitalize()} {words[1].capitalize()}"
             if re.match(r'^\d+er$', w1_low):
                 return f"{words[0]} {words[1].capitalize()}"
             if w1_low in self.brand_map or w2_low in self.brand_map or self.is_brand_token(w1_low) or self.is_brand_token(w2_low):
@@ -1099,7 +1195,7 @@ class NLUParsingEngine:
                 return f"{words[0].capitalize()} {words[1].capitalize()}"
             return f"{words[0].capitalize()}{words[1].lower()}"
 
-        res_words = [w.capitalize() for w in words]
+        res_words = ["TK" if w.lower() == "tk" else w.capitalize() for w in words]
         return " ".join(res_words)
 
     def is_valid_grocery_item(self, name: str, catalog_names: list[str]) -> bool:
@@ -1161,7 +1257,10 @@ class NLUParsingEngine:
         if any(w in t for w in baumarkt_tools):
             return 'Schrauben', 'Baumarkt & Garten'
 
-        # 3. Haushalt (Icon: Putzmittel / Waschmittel / Spülmittel / Abfallsäcke / Haushaltspapier)
+        # 3. Haushalt & Gesundheit (Icon: Putzmittel / Waschmittel / Spülmittel / Schwamm / Abfallsäcke / Haushaltspapier)
+        if any(w in t for w in ['flaschenbürste', 'flaschenbuerste', 'spülbürste', 'spuelbuerste', 'klobürste', 'klobuerste', 'schuhbürste', 'schuhbuerste']):
+            return 'Schwamm', 'Haushalt & Gesundheit'
+
         haushalt_cleaning = [
             'putz', 'reiniger', 'entkalker', 'abfluss', 'bleiche', 'chlor',
             'schwamm', 'schwämme', 'schwaemme', 'lappen', 'putzlappen', 'putztuch',
@@ -1172,19 +1271,19 @@ class NLUParsingEngine:
             'zahnstocher', 'serviette', 'servietten'
         ]
         if any(w in t for w in haushalt_cleaning):
-            return 'Putzmittel', 'Haushalt'
+            return 'Putzmittel', 'Haushalt & Gesundheit'
 
         if any(w in t for w in ['wasch', 'wäsche', 'waesche', 'weichspül', 'weichspuel', 'waschpulver', 'waschmittel', 'flecken']):
-            return 'Waschmittel', 'Haushalt'
+            return 'Waschmittel', 'Haushalt & Gesundheit'
 
         if any(w in t for w in ['spül', 'spuel', 'spülmittel', 'spülbalsam', 'geschirrtabs', 'klarspüler', 'klarspueler', 'spülsalz', 'regeneriersalz']):
-            return 'Spülmittel', 'Haushalt'
+            return 'Spülmittel', 'Haushalt & Gesundheit'
 
         if any(w in t for w in ['müll', 'muell', 'abfall', 'müllsack', 'müllsäcke', 'muellsaecke', 'müllbeutel', 'mülltüte', 'muelltute', 'kehricht', 'gefrierbeutel', 'zipperbeutel']):
-            return 'Abfallsäcke', 'Haushalt'
+            return 'Abfallsäcke', 'Haushalt & Gesundheit'
 
         if any(w in t for w in ['küchenrolle', 'kuechenrolle', 'haushaltspapier', 'zewa']):
-            return 'Haushaltspapier', 'Haushalt'
+            return 'Haushaltspapier', 'Haushalt & Gesundheit'
 
         # 4. Pflege & Gesundheit (Icon: Duschmittel / Seife / Zahnpasta / Shampoo / WC-Papier / Taschentücher)
         if any(w in t for w in ['toilettenpapier', 'wc-papier', 'klopapier']):
@@ -1218,26 +1317,30 @@ class NLUParsingEngine:
         if any(w in t for w in care_words):
             return 'Duschmittel', 'Pflege & Gesundheit'
 
-        # 5. Getränke (Icon: Wasser / Saft / Bier / Limonade / Rotwein / Tee / Kaffee)
+        # 5. Getränke & Tabak (Icon: Wasser / Fruchtsaft / Apfelsaft / Orangensaft / Bier / Limonade / Rotwein / Tee / Kaffee)
         if any(w in t for w in ['bier', 'pils', 'weizen', 'radler', 'export', 'helles', 'lager', 'craft beer']):
-            return 'Bier', 'Getränke'
+            return 'Bier', 'Getränke & Tabak'
         if any(w in t for w in ['wein', 'rotwein', 'weißwein', 'weisswein', 'rosewein', 'glühwein', 'sekt', 'prosecco', 'champagner', 'cava']):
-            return 'Rotwein', 'Getränke'
+            return 'Rotwein', 'Getränke & Tabak'
         if any(w in t for w in ['tee', 'kamillentee', 'pfefferminztee', 'früchtetee', 'fruechtetee', 'grüntee', 'schwarztee']):
-            return 'Tee', 'Getränke'
+            return 'Tee', 'Getränke & Tabak'
         if any(w in t for w in ['kaffee', 'espresso', 'cappuccino', 'bohnenkaffee', 'filterkaffee', 'kaffeepads', 'kaffeekapseln']):
-            return 'Kaffee', 'Getränke'
-        if any(w in t for w in ['saft', 'säfte', 'saefte', 'schorle', 'apfelsaft', 'orangensaft', 'multivitamin', 'nektar']):
-            return 'Saft', 'Getränke'
+            return 'Kaffee', 'Getränke & Tabak'
+        if 'apfelschorle' in t or 'apfelsaft' in t:
+            return 'Apfelsaft', 'Getränke & Tabak'
+        if 'orangensaft' in t:
+            return 'Orangensaft', 'Getränke & Tabak'
+        if any(w in t for w in ['saft', 'säfte', 'saefte', 'schorle', 'multivitamin', 'nektar']):
+            return 'Fruchtsaft', 'Getränke & Tabak'
         if any(w in t for w in ['cola', 'limo', 'limonade', 'fanta', 'sprite', 'spezi', 'eistee', 'energy', 'energydrink']):
-            return 'Limonade', 'Getränke'
+            return 'Limonade', 'Getränke & Tabak'
         beverage_words = [
             'wasser', 'sprudel', 'mineralwasser', 'schnaps', 'likör', 'likoer', 'korn', 'vodka',
             'wodka', 'rum', 'gin', 'whisky', 'whiskey', 'brandy', 'cognac', 'ouzo', 'tequila',
             'sirup', 'brause', 'tonic', 'ginger ale', 'kakao', 'getränk', 'getraenk'
         ]
         if any(w in t for w in beverage_words):
-            return 'Wasser', 'Getränke'
+            return 'Wasser', 'Getränke & Tabak'
 
         # 6. Fertig- & Tiefkühlprodukte (Icon: Pizza / Pommes Frites / Glacé / Fischstäbli)
         if any(w in t for w in ['eis', 'eiscreme', 'speiseeis', 'glace', 'glacé', 'wassereis', 'stieleis', 'magnum', 'cornetto']):
@@ -1307,7 +1410,7 @@ class NLUParsingEngine:
 
         if any(w in t for w in ['butter', 'margarine', 'kräuterbutter', 'kraeuterbutter']):
             return 'Butter', 'Milch & Käse'
-        if any(w in t for w in ['joghurt', 'jogurt']):
+        if any(w in t for w in ['joghurt', 'jogurt', 'skyr', 'ayran', 'kefir']):
             return 'Joghurt', 'Milch & Käse'
         if any(w in t for w in ['quark', 'speisequark', 'magerquark']):
             return 'Quark', 'Milch & Käse'
@@ -1317,7 +1420,7 @@ class NLUParsingEngine:
             if t in ['ei', 'eier'] or 'eier' in t.split() or 'ei' in t.split():
                 return 'Eier', 'Milch & Käse'
 
-        milk_words = ['milch', 'vollmilch', 'h-milch', 'weidemilch', 'rohmilch', 'buttermilch', 'kefir']
+        milk_words = ['milch', 'vollmilch', 'h-milch', 'weidemilch', 'rohmilch', 'buttermilch']
         if any(w in t for w in milk_words):
             return 'Milch', 'Milch & Käse'
 
@@ -1370,17 +1473,17 @@ class NLUParsingEngine:
         if any(w in t for w in snack_words):
             return 'Schokolade', 'Snacks & Süsswaren'
 
-        # 12. Obst & Gemüse (Icon: Gemüse / Salat / Obst / Äpfel / Bananen / Tomaten / Beeren)
+        # 12. Früchte & Gemüse (Icon: Gemüse / Salat / Früchte / Äpfel / Bananen / Tomaten / Beeren)
         if any(w in t for w in ['beere', 'beeren', 'erdbeere', 'himbeere', 'blaubeere', 'heidelbeere', 'brombeere']):
-            return 'Beeren', 'Obst & Gemüse'
+            return 'Beeren', 'Früchte & Gemüse'
         if any(w in t for w in ['apfel', 'äpfel', 'aepfel']):
-            return 'Äpfel', 'Obst & Gemüse'
+            return 'Äpfel', 'Früchte & Gemüse'
         if any(w in t for w in ['banane', 'bananen']):
-            return 'Bananen', 'Obst & Gemüse'
+            return 'Bananen', 'Früchte & Gemüse'
         if any(w in t for w in ['tomate', 'tomaten', 'cherrytomaten', 'cocktailtomaten']):
-            return 'Tomaten', 'Obst & Gemüse'
+            return 'Tomaten', 'Früchte & Gemüse'
         if any(w in t for w in ['salat', 'kopfsalat', 'eisbergsalat', 'feldsalat', 'rucola']):
-            return 'Salat', 'Obst & Gemüse'
+            return 'Salat', 'Früchte & Gemüse'
 
         fruit_veg = [
             'obst', 'früchte', 'fruechte', 'birne', 'birnen', 'orange', 'orangen', 'mandarine',
@@ -1395,9 +1498,11 @@ class NLUParsingEngine:
             'basilikum', 'schnittlauch', 'dill', 'ingwer'
         ]
         if any(w in t for w in fruit_veg) and not any(ex in t for ex in ['backerbsen', 'crouton']):
-            return 'Gemüse', 'Obst & Gemüse'
+            return 'Gemüse', 'Früchte & Gemüse'
 
-        # 13. Zutaten & Gewürze (Icon: Backpulver / Öl / Essig / Pasta Sauce / Nüsse / Senf / Ketchup)
+        # 13. Zutaten & Gewürze (Icon: Backpulver / Öl / Essig / Dip / Pasta Sauce / Nüsse / Senf / Ketchup)
+        if any(w in t for w in ['hummus', 'humus', 'guacamole', 'tzatziki', 'zaziki', 'aioli', 'ajvar', 'chutney']):
+            return 'Dip', 'Zutaten & Gewürze'
         if any(w in t for w in ['nuss', 'nüsse', 'nuesse', 'walnuss', 'haselnuss', 'cashew', 'mandeln', 'paranuss', 'pekannuss', 'macadamia']):
             return 'Nüsse', 'Zutaten & Gewürze'
         if any(w in t for w in ['öl', 'oel', 'olivenöl', 'rapsöl', 'speiseöl']):
@@ -1442,19 +1547,23 @@ class NLUParsingEngine:
         fallback_sections = {
             'kekse': 'Snacks & Süsswaren', 'schokolade': 'Snacks & Süsswaren',
             'chips': 'Snacks & Süsswaren', 'pommes chips': 'Snacks & Süsswaren',
-            'waffeln': 'Snacks & Süsswaren', 'gummibärchen': 'Snacks & Süsswaren',
-            'pralinen': 'Snacks & Süsswaren', 'bonbons': 'Snacks & Süsswaren',
-            'guetzli': 'Snacks & Süsswaren', 'plätzchen': 'Snacks & Süsswaren',
-            'bier': 'Getränke', 'wein': 'Getränke', 'rotwein': 'Getränke', 'weisswein': 'Getränke',
-            'cola': 'Getränke', 'limonade': 'Getränke', 'saft': 'Getränke', 'wasser': 'Getränke',
-            'mineralwasser': 'Getränke', 'eistee': 'Getränke', 'kaffee': 'Getränke', 'tee': 'Getränke',
-            'milch': 'Milch & Käse', 'käse': 'Milch & Käse', 'butter': 'Milch & Käse',
+            'waffeln': 'Snacks & Süsswaren', 'süssigkeiten': 'Snacks & Süsswaren',
+            'nougatcreme': 'Snacks & Süsswaren', 'guetzli': 'Snacks & Süsswaren',
+            'plätzchen': 'Snacks & Süsswaren', 'brezeln': 'Snacks & Süsswaren',
+            'bier': 'Getränke & Tabak', 'wein': 'Getränke & Tabak', 'rotwein': 'Getränke & Tabak', 'weisswein': 'Getränke & Tabak',
+            'cola': 'Getränke & Tabak', 'limonade': 'Getränke & Tabak', 'fruchtsaft': 'Getränke & Tabak',
+            'apfelsaft': 'Getränke & Tabak', 'orangensaft': 'Getränke & Tabak', 'smoothie': 'Getränke & Tabak',
+            'energy drink': 'Getränke & Tabak', 'wasser': 'Getränke & Tabak',
+            'mineralwasser': 'Getränke & Tabak', 'eistee': 'Getränke & Tabak', 'tee': 'Getränke & Tabak',
+            'kaffee': 'Zutaten & Gewürze', 'kaffeekapseln': 'Zutaten & Gewürze', 'kaffeepads': 'Zutaten & Gewürze',
+            'milch': 'Milch & Käse', 'soya milch': 'Milch & Käse', 'käse': 'Milch & Käse', 'butter': 'Milch & Käse',
             'joghurt': 'Milch & Käse', 'quark': 'Milch & Käse', 'sahne': 'Milch & Käse',
-            'rahm': 'Milch & Käse', 'eier': 'Milch & Käse', 'fondue': 'Milch & Käse',
+            'rahm': 'Milch & Käse', 'eier': 'Milch & Käse', 'fondue': 'Milch & Käse', 'mozzarella': 'Milch & Käse',
             'fleisch': 'Fleisch & Fisch', 'wurst': 'Fleisch & Fisch', 'fisch': 'Fleisch & Fisch',
             'schinken': 'Fleisch & Fisch', 'hackfleisch': 'Fleisch & Fisch', 'schnitzel': 'Fleisch & Fisch',
             'steak': 'Fleisch & Fisch', 'lachs': 'Fleisch & Fisch', 'thunfisch': 'Fleisch & Fisch',
             'poulet': 'Fleisch & Fisch', 'pouletbrüstli': 'Fleisch & Fisch', 'hähnchen': 'Fleisch & Fisch',
+            'rindsgeschnetzeltes': 'Fleisch & Fisch', 'aufschnitt': 'Fleisch & Fisch',
             'brot': 'Brot & Gebäck', 'brötchen': 'Brot & Gebäck', 'toast': 'Brot & Gebäck',
             'baguette': 'Brot & Gebäck', 'gipfeli': 'Brot & Gebäck', 'croissant': 'Brot & Gebäck',
             'muffins': 'Brot & Gebäck', 'kuchen': 'Snacks & Süsswaren', 'torte': 'Snacks & Süsswaren',
@@ -1462,32 +1571,40 @@ class NLUParsingEngine:
             'pizza': 'Fertig- & Tiefkühlprodukte', 'pommes': 'Fertig- & Tiefkühlprodukte',
             'pommes frites': 'Fertig- & Tiefkühlprodukte', 'glacé': 'Fertig- & Tiefkühlprodukte',
             'glace': 'Fertig- & Tiefkühlprodukte', 'eis': 'Fertig- & Tiefkühlprodukte',
+            'gemüse gefroren': 'Fertig- & Tiefkühlprodukte',
             'fischstäbli': 'Fertig- & Tiefkühlprodukte', 'fischstäbchen': 'Fertig- & Tiefkühlprodukte',
             'nudeln': 'Getreideprodukte', 'reis': 'Getreideprodukte', 'spaghetti': 'Getreideprodukte',
             'penne': 'Getreideprodukte', 'mehl': 'Getreideprodukte', 'haferflocken': 'Getreideprodukte',
+            'müesli': 'Getreideprodukte',
             'öl': 'Zutaten & Gewürze', 'essig': 'Zutaten & Gewürze', 'gewürze': 'Zutaten & Gewürze',
             'backpulver': 'Zutaten & Gewürze', 'hefe': 'Zutaten & Gewürze', 'paniermehl': 'Zutaten & Gewürze',
             'baumnüsse': 'Zutaten & Gewürze', 'walnüsse': 'Zutaten & Gewürze', 'haselnüsse': 'Zutaten & Gewürze',
             'nüsse': 'Zutaten & Gewürze', 'senf': 'Zutaten & Gewürze', 'ketchup': 'Zutaten & Gewürze',
-            'tomatenmark': 'Zutaten & Gewürze', 'pasta sauce': 'Zutaten & Gewürze', 'sauce': 'Zutaten & Gewürze',
-            'kräuter': 'Obst & Gemüse', 'salat': 'Obst & Gemüse', 'obst': 'Obst & Gemüse',
-            'gemüse': 'Obst & Gemüse', 'tomaten': 'Obst & Gemüse', 'äpfel': 'Obst & Gemüse',
-            'apfel': 'Obst & Gemüse', 'bananen': 'Obst & Gemüse', 'beeren': 'Obst & Gemüse',
-            'erdbeeren': 'Obst & Gemüse', 'kartoffeln': 'Obst & Gemüse', 'pilze': 'Obst & Gemüse',
-            'karotten': 'Obst & Gemüse', 'zwiebeln': 'Obst & Gemüse', 'gurke': 'Obst & Gemüse',
-            'peperoni': 'Obst & Gemüse', 'paprika': 'Obst & Gemüse', 'peperoncini': 'Obst & Gemüse',
-            'zucchetti': 'Obst & Gemüse', 'zucchini': 'Obst & Gemüse',
-            'geschirrtabs': 'Haushalt', 'müllsäcke': 'Haushalt', 'abfallsäcke': 'Haushalt',
-            'waschmittel': 'Haushalt', 'spülmittel': 'Haushalt', 'backpapier': 'Haushalt',
-            'haushaltspapier': 'Haushalt', 'küchenrolle': 'Haushalt', 'putzmittel': 'Haushalt',
+            'dip': 'Zutaten & Gewürze', 'pelati': 'Zutaten & Gewürze', 'dosentomaten': 'Zutaten & Gewürze',
+            'tomatenmark': 'Zutaten & Gewürze', 'pasta sauce': 'Zutaten & Gewürze', 'tomatensauce': 'Zutaten & Gewürze',
+            'bratensauce': 'Zutaten & Gewürze', 'salatsauce': 'Zutaten & Gewürze', 'sauce': 'Zutaten & Gewürze',
+            'speisestärke': 'Zutaten & Gewürze', 'konfitüre': 'Snacks & Süsswaren',
+            'kräuter': 'Früchte & Gemüse', 'salat': 'Früchte & Gemüse', 'obst': 'Früchte & Gemüse', 'früchte': 'Früchte & Gemüse',
+            'gemüse': 'Früchte & Gemüse', 'tomaten': 'Früchte & Gemüse', 'äpfel': 'Früchte & Gemüse',
+            'apfel': 'Früchte & Gemüse', 'bananen': 'Früchte & Gemüse', 'beeren': 'Früchte & Gemüse',
+            'erdbeeren': 'Früchte & Gemüse', 'kartoffeln': 'Früchte & Gemüse', 'pilze': 'Früchte & Gemüse',
+            'karotten': 'Früchte & Gemüse', 'zwiebeln': 'Früchte & Gemüse', 'gurke': 'Früchte & Gemüse',
+            'peperoni': 'Früchte & Gemüse', 'paprika': 'Früchte & Gemüse', 'peperoncini': 'Früchte & Gemüse',
+            'zucchetti': 'Früchte & Gemüse', 'zucchini': 'Früchte & Gemüse',
+            'geschirrtabs': 'Haushalt & Gesundheit', 'geschirrsalz': 'Haushalt & Gesundheit',
+            'müllsäcke': 'Haushalt & Gesundheit', 'abfallsäcke': 'Haushalt & Gesundheit',
+            'waschmittel': 'Haushalt & Gesundheit', 'spülmittel': 'Haushalt & Gesundheit', 'weichspüler': 'Haushalt & Gesundheit',
+            'backpapier': 'Haushalt & Gesundheit', 'schwamm': 'Haushalt & Gesundheit',
+            'haushaltspapier': 'Haushalt & Gesundheit', 'küchenrolle': 'Haushalt & Gesundheit', 'putzmittel': 'Haushalt & Gesundheit',
             'taschentücher': 'Pflege & Gesundheit', 'zahnpasta': 'Pflege & Gesundheit',
             'zahnbürsten': 'Pflege & Gesundheit', 'shampoo': 'Pflege & Gesundheit',
             'duschmittel': 'Pflege & Gesundheit', 'seife': 'Pflege & Gesundheit',
-            'wc-papier': 'Pflege & Gesundheit', 'toilettenpapier': 'Haushalt',
+            'rasierklingen': 'Pflege & Gesundheit', 'rasierer': 'Pflege & Gesundheit', 'windeln': 'Pflege & Gesundheit',
+            'wc-papier': 'Pflege & Gesundheit', 'toilettenpapier': 'Pflege & Gesundheit',
             'hundefutter': 'Tierbedarf', 'katzenfutter': 'Tierbedarf', 'katzenstreu': 'Tierbedarf',
             'hundesnack': 'Tierbedarf', 'katzensnack': 'Tierbedarf', 'vogelfutter': 'Tierbedarf', 'fischfutter': 'Tierbedarf',
             'schrauben': 'Baumarkt & Garten', 'nägel': 'Baumarkt & Garten', 'gartenwerkzeug': 'Baumarkt & Garten',
-            'blumenerde': 'Baumarkt & Garten', 'pflanzen': 'Baumarkt & Garten'
+            'blumenerde': 'Baumarkt & Garten', 'pflanzen': 'Baumarkt & Garten', 'blumen': 'Haushalt & Gesundheit'
         }
 
         def _get_sec(icon_id: str) -> str:
@@ -1502,12 +1619,32 @@ class NLUParsingEngine:
             _, h_sec = self.resolve_category_heuristic(i_low)
             return h_sec or ''
 
+        def _resolve_target(target_name: str) -> tuple[str, str]:
+            t_low = target_name.lower()
+            if t_low in catalog_sections:
+                val = catalog_sections[t_low]
+                icon = val[0] if isinstance(val, (list, tuple)) else target_name
+                sec = val[1] if isinstance(val, (list, tuple)) else str(val)
+                return icon, sec
+            if t_low in self.cat_head_nouns:
+                head_icon = self.cat_head_nouns[t_low]
+                return head_icon, _get_sec(head_icon)
+            return target_name, _get_sec(target_name)
+
         # 1. Exact match in catalog sections
         if low in catalog_sections:
             val = catalog_sections[low]
             icon = val[0] if isinstance(val, (list, tuple)) else item_name
             sec = val[1] if isinstance(val, (list, tuple)) else str(val)
             return icon, sec
+
+        # 1b. Frozen / TK items keep section Fertig- & Tiefkühlprodukte with specific inner icon
+        m_tk = re.match(r'^(?:tk|tiefkühl|tiefkuehl|tiefgekühlt(?:e|er|es|en)?)\s+(.+)$', low)
+        if m_tk:
+            inner = m_tk.group(1).strip()
+            if inner and inner != low:
+                inner_icon, _ = self.resolve_icon_and_section(inner, catalog_sections)
+                return inner_icon or 'Gemüse gefroren', 'Fertig- & Tiefkühlprodukte'
 
         # 2. Number variants in catalog sections (singular / plural)
         for v in self._generate_number_variants(low):
@@ -1520,11 +1657,11 @@ class NLUParsingEngine:
         # 3. Canonical synonyms
         if low in self.bring_canonical_synonyms:
             canon_name, _ = self.bring_canonical_synonyms[low]
-            return canon_name, _get_sec(canon_name)
+            return _resolve_target(canon_name)
         for v in self._generate_number_variants(low):
             if v in self.bring_canonical_synonyms:
                 canon_name, _ = self.bring_canonical_synonyms[v]
-                return canon_name, _get_sec(canon_name)
+                return _resolve_target(canon_name)
 
         # 4. Direct head nouns match
         if low in self.cat_head_nouns:
@@ -1544,33 +1681,40 @@ class NLUParsingEngine:
             cat_icon, _ = self.unambiguous_brand_categories[low_norm]
             return cat_icon, _get_sec(cat_icon)
 
-        # 6. Compound suffix match (e.g. Nutellakekse -> Kekse, Vanilleeis -> Glacé, Cashewnüsse -> Nüsse)
-        for suffix, target_cat in sorted(self.cat_head_nouns.items(), key=lambda x: len(x[0]), reverse=True):
+        # 6. Longest compound suffix match across cat_head_nouns and catalog_sections
+        best_match: tuple[int, int, str, str] | None = None
+        for suffix, target_cat in self.cat_head_nouns.items():
             if low.endswith(suffix) and len(low) > len(suffix) + 1:
-                # Exclude false positives for 'eis'
                 if suffix == 'eis' and (low.endswith('reis') or low.endswith('fleisch') or low.endswith('speis') or low.endswith('kreis') or low.endswith('gleis')):
                     continue
-                # Special sauce logic: differentiate tomato vs roast vs salad vs general pasta sauce
-                if target_cat == 'Tomatensauce':
+                if suffix in ('erbsen', 'erbse') and 'backerbsen' in low:
+                    continue
+                resolved_cat = target_cat
+                if resolved_cat == 'Tomatensauce':
                     if 'braten' in low:
-                        target_cat = 'Bratensauce'
+                        resolved_cat = 'Bratensauce'
                     elif 'salat' in low:
-                        target_cat = 'Salatsauce'
+                        resolved_cat = 'Salatsauce'
                     elif not any(tom in low for tom in ['tomat', 'pomodoro', 'sugo']):
-                        target_cat = 'Pasta Sauce'
-                return target_cat, _get_sec(target_cat)
+                        resolved_cat = 'Pasta Sauce'
+                candidate = (len(suffix), 1, resolved_cat, _get_sec(resolved_cat))
+                if best_match is None or candidate[:2] > best_match[:2]:
+                    best_match = candidate
 
-        # 6b. Dynamic catalog compound suffix match (e.g. Salzbrezeln -> Brezeln, Dinkelmehl -> Mehl, Putenaufschnitt -> Aufschnitt)
-        for cat_k, cat_val in sorted(catalog_sections.items(), key=lambda x: len(x[0]), reverse=True):
-            if len(cat_k) >= 4 and not cat_k.isdigit():
-                if low.endswith(cat_k) and len(low) > len(cat_k) + 1:
-                    if cat_k == 'eis' and (low.endswith('reis') or low.endswith('fleisch') or low.endswith('speis') or low.endswith('kreis') or low.endswith('gleis')):
-                        continue
-                    if cat_k in ('erbsen', 'erbse') and 'backerbsen' in low:
-                        continue
-                    icon = cat_val[0] if isinstance(cat_val, (list, tuple)) else cat_k.capitalize()
-                    sec = cat_val[1] if isinstance(cat_val, (list, tuple)) else str(cat_val)
-                    return icon, sec
+        for cat_k, cat_val in catalog_sections.items():
+            if len(cat_k) >= 4 and not cat_k.isdigit() and low.endswith(cat_k) and len(low) > len(cat_k) + 1:
+                if cat_k == 'eis' and (low.endswith('reis') or low.endswith('fleisch') or low.endswith('speis') or low.endswith('kreis') or low.endswith('gleis')):
+                    continue
+                if cat_k in ('erbsen', 'erbse') and 'backerbsen' in low:
+                    continue
+                icon = cat_val[0] if isinstance(cat_val, (list, tuple)) else cat_k.capitalize()
+                sec = cat_val[1] if isinstance(cat_val, (list, tuple)) else str(cat_val)
+                candidate = (len(cat_k), 0, icon, sec)
+                if best_match is None or candidate[:2] > best_match[:2]:
+                    best_match = candidate
+
+        if best_match is not None:
+            return best_match[2], best_match[3]
 
         # 7. Grain style match (e.g. Vollkorntoast -> Toast)
         for prefix in self.grain_style_prefixes:
@@ -1665,11 +1809,25 @@ class NLUParsingEngine:
             'bankmischung': 'backmischung',
             'backwäsche': 'backmischung',
             'backwaesche': 'backmischung',
-            'küche': 'kiste',
             'bunt': 'bund'
         }
         for typo, repl in common_stt_typos.items():
             cleaned = re.sub(rf'\b{typo}\b', repl, cleaned, flags=re.IGNORECASE)
+
+        # STT drops "auf" in cold-cut compounds: "Schinkenschnitt" -> "Schinkenaufschnitt".
+        # Never rewrite on removal, so a wrongly added item can still be deleted by its exact name.
+        if detect_operation(raw_text) != 'TO_RECENTLY':
+            cleaned = re.sub(
+                r'\b(schinken|wurst|käse|kaese|salami|puten|geflügel|gefluegel|fleisch)schnitt\b',
+                r'\1aufschnitt',
+                cleaned,
+                flags=re.IGNORECASE,
+            )
+
+        # Only map STT mishearing "Küche" -> "Kiste" in crate/beverage context, never standalone "Küche"
+        cleaned = re.sub(r'\b(\d+(?:[.,]\d+)?)\s+küche\b', r'\1 kiste', cleaned, flags=re.IGNORECASE)
+        bev_words_pat = '|'.join(sorted(self.beverage_brands | self.beverage_nouns, key=len, reverse=True))
+        cleaned = re.sub(rf'\bküche\s+(?=(?:{bev_words_pat})\b)', 'kiste ', cleaned, flags=re.IGNORECASE)
 
         cleaned_low = cleaned.lower()
         for cat in catalog_names:

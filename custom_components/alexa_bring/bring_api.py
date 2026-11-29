@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import json
 import os
+import time
 import asyncio
 import uuid
 import aiohttp
@@ -12,6 +13,7 @@ from typing import Any
 from .const import API_BASE, API_KEY, CLIENT, APPLICATION, COUNTRY
 
 _LOGGER = logging.getLogger(__name__)
+CATALOG_CACHE_TTL_SECONDS = 7 * 24 * 3600
 
 class BringAPI:
     """Async Bring! API Client."""
@@ -30,12 +32,43 @@ class BringAPI:
         self.catalog_sections: dict[str, tuple[str, str]] = {}
         self.display_names: dict[str, str] = {}
         self.native_catalog: set[str] = set()
+        self._catalog_loaded_at: float | None = None
+        self._catalog_sections_loaded_at: float | None = None
         
         self._cache_file = os.path.join(self.cache_dir, "bring_auth_cache.json")
         self._catalog_file = os.path.join(self.cache_dir, "bring_catalog_cache.json")
         self._catalog_sections_file = os.path.join(self.cache_dir, "bring_catalog_sections_cache.json")
         self._display_names_file = os.path.join(self.cache_dir, "bring_display_names_cache.json")
         self._native_catalog_file = os.path.join(self.cache_dir, "bring_native_catalog_cache.json")
+
+    def _is_cache_fresh(self, path: str, ttl: int = CATALOG_CACHE_TTL_SECONDS) -> bool:
+        """Return True if cache file exists and its mtime is within ttl seconds."""
+        try:
+            if not os.path.exists(path):
+                return False
+            return (time.time() - os.path.getmtime(path)) < ttl
+        except OSError:
+            return False
+
+    def _load_disk_cache(self, path: str, ttl: int = CATALOG_CACHE_TTL_SECONDS) -> tuple[bool, Any]:
+        """Load JSON cache from disk and report whether it is within ttl."""
+        try:
+            if not os.path.exists(path):
+                return False, None
+            fresh = self._is_cache_fresh(path, ttl)
+            with open(path, 'r', encoding='utf-8') as f:
+                return fresh, json.load(f)
+        except Exception:
+            return False, None
+
+    async def _reauthenticate(self) -> bool:
+        """Invalidate cached auth token without blocking the event loop and re-authenticate."""
+        def _remove_cache() -> None:
+            if os.path.exists(self._cache_file):
+                os.remove(self._cache_file)
+        await asyncio.to_thread(_remove_cache)
+        self.auth_data = {}
+        return await self.authenticate()
 
 
     def _get_headers(self) -> dict[str, str]:
@@ -126,21 +159,18 @@ class BringAPI:
         return self.list_uuid
 
     async def get_catalog(self) -> list[str]:
-        """Fetch the list catalog (standard master items and custom items)."""
-        if self.catalog_cache:
+        """Fetch the list catalog (standard master items and custom items) with TTL and stale fallback."""
+        if self.catalog_cache and (
+            self._catalog_loaded_at is None
+            or (time.time() - self._catalog_loaded_at) < CATALOG_CACHE_TTL_SECONDS
+        ):
             return self.catalog_cache
-            
-        if os.path.exists(self._catalog_file):
-            try:
-                def _load():
-                    with open(self._catalog_file, 'r', encoding='utf-8') as f:
-                        return json.load(f)
-                cached = await asyncio.to_thread(_load)
-                if cached:
-                    self.catalog_cache = cached
-                    return self.catalog_cache
-            except Exception:
-                pass
+
+        fresh, stale_catalog = await asyncio.to_thread(self._load_disk_cache, self._catalog_file)
+        if fresh and stale_catalog:
+            self.catalog_cache = stale_catalog
+            self._catalog_loaded_at = time.time()
+            return self.catalog_cache
 
         master_items: list[str] = []
         try:
@@ -153,20 +183,30 @@ class BringAPI:
             _LOGGER.warning("Could not fetch master catalog items: %s", e)
 
         custom_items: list[str] = []
+        details_ok = False
         list_uuid = await self.get_list_uuid()
         if list_uuid:
             try:
                 url = f"{API_BASE}/v2/bringlists/{list_uuid}/details"
                 async with self.session.get(url, headers=self._get_headers()) as resp:
-                    if resp.status == 200:
+                    if resp.status == 401:
+                        await self._reauthenticate()
+                        async with self.session.get(url, headers=self._get_headers()) as resp2:
+                            if resp2.status == 200:
+                                items = await resp2.json()
+                                custom_items = [i.get('itemId') for i in items if i.get('itemId')]
+                                details_ok = True
+                    elif resp.status == 200:
                         items = await resp.json()
                         custom_items = [i.get('itemId') for i in items if i.get('itemId')]
+                        details_ok = True
             except Exception as e:
                 _LOGGER.error("Error fetching list details: %s", str(e))
 
         combined = list(dict.fromkeys(master_items + custom_items))
-        if combined:
+        if combined and (details_ok or not stale_catalog):
             self.catalog_cache = combined
+            self._catalog_loaded_at = time.time()
             def _save():
                 os.makedirs(os.path.dirname(self._catalog_file), exist_ok=True)
                 with open(self._catalog_file, 'w', encoding='utf-8') as f:
@@ -174,7 +214,13 @@ class BringAPI:
             await asyncio.to_thread(_save)
             return self.catalog_cache
 
-        return master_items or custom_items
+        if stale_catalog:
+            _LOGGER.warning("Using stale cached Bring! catalog after refresh failure")
+            self.catalog_cache = stale_catalog
+            self._catalog_loaded_at = time.time()
+            return self.catalog_cache
+
+        return combined or master_items or custom_items
 
     async def get_active_items(self) -> list[dict[str, str]]:
         """Fetch active (purchase) items from the list."""
@@ -187,9 +233,7 @@ class BringAPI:
             async with self.session.get(url, headers=self._get_headers()) as resp:
                 if resp.status == 401:
                     # Token expired, retry
-                    if os.path.exists(self._cache_file):
-                        os.remove(self._cache_file)
-                    await self.authenticate()
+                    await self._reauthenticate()
                     async with self.session.get(url, headers=self._get_headers()) as resp2:
                         if resp2.status == 200:
                             data = await resp2.json()
@@ -221,9 +265,7 @@ class BringAPI:
         try:
             async with self.session.put(url, json=payload, headers=self._get_headers()) as resp:
                 if resp.status == 401:
-                    if os.path.exists(self._cache_file):
-                        os.remove(self._cache_file)
-                    await self.authenticate()
+                    await self._reauthenticate()
                     async with self.session.put(url, json=payload, headers=self._get_headers()) as resp2:
                         return resp2.status == 200
                 return resp.status == 200
@@ -232,31 +274,28 @@ class BringAPI:
             return False
 
     async def get_catalog_sections(self) -> dict[str, tuple[str, str]]:
-        """Fetch Bring! catalog sections and item mapping: {itemId_lower: (itemId, sectionName)}."""
-        if self.catalog_sections:
+        """Fetch Bring! catalog sections and item mapping with TTL and stale fallback."""
+        if self.catalog_sections and (
+            self._catalog_sections_loaded_at is None
+            or (time.time() - self._catalog_sections_loaded_at) < CATALOG_CACHE_TTL_SECONDS
+        ):
             return self.catalog_sections
 
-        if os.path.exists(self._catalog_sections_file):
-            try:
-                def _load():
-                    with open(self._catalog_sections_file, 'r', encoding='utf-8') as f:
-                        return json.load(f)
-                cached = await asyncio.to_thread(_load)
-                if cached:
-                    self.catalog_sections = cached
-                    if os.path.exists(self._display_names_file):
-                        def _load_disp():
-                            with open(self._display_names_file, 'r', encoding='utf-8') as f:
-                                return json.load(f)
-                        self.display_names = await asyncio.to_thread(_load_disp)
-                    if os.path.exists(self._native_catalog_file):
-                        def _load_nat():
-                            with open(self._native_catalog_file, 'r', encoding='utf-8') as f:
-                                return set(json.load(f))
-                        self.native_catalog = await asyncio.to_thread(_load_nat)
-                    return self.catalog_sections
-            except Exception:
-                pass
+        def _load_sections_bundle():
+            fresh, sections = self._load_disk_cache(self._catalog_sections_file)
+            _, disp = self._load_disk_cache(self._display_names_file)
+            _, nat = self._load_disk_cache(self._native_catalog_file)
+            return fresh, sections, disp, nat
+
+        fresh, stale_sections, stale_disp, stale_nat = await asyncio.to_thread(_load_sections_bundle)
+        if fresh and stale_sections:
+            self.catalog_sections = stale_sections
+            if isinstance(stale_disp, dict):
+                self.display_names = stale_disp
+            if isinstance(stale_nat, list):
+                self.native_catalog = set(stale_nat)
+            self._catalog_sections_loaded_at = time.time()
+            return self.catalog_sections
 
         url = "https://web.getbring.com/locale/catalog.de-DE.json"
         try:
@@ -306,6 +345,7 @@ class BringAPI:
                         self.catalog_sections = mapping
                         self.display_names = display_names
                         self.native_catalog = native_items
+                        self._catalog_sections_loaded_at = time.time()
                         def _save():
                             os.makedirs(os.path.dirname(self._catalog_sections_file), exist_ok=True)
                             with open(self._catalog_sections_file, 'w', encoding='utf-8') as f:
@@ -318,6 +358,15 @@ class BringAPI:
                         return self.catalog_sections
         except Exception as e:
             _LOGGER.warning("Could not fetch Bring! catalog sections: %s", e)
+
+        if stale_sections:
+            _LOGGER.warning("Using stale cached Bring! catalog sections after refresh failure")
+            self.catalog_sections = stale_sections
+            if isinstance(stale_disp, dict):
+                self.display_names = stale_disp
+            if isinstance(stale_nat, list):
+                self.native_catalog = set(stale_nat)
+            self._catalog_sections_loaded_at = time.time()
 
         return self.catalog_sections
 
@@ -355,17 +404,25 @@ class BringAPI:
 
         url = f"{API_BASE}/v2/bringlists/{list_uuid}/details"
         try:
+            details = None
             async with self.session.get(url, headers=self._get_headers()) as resp:
-                if resp.status == 200:
+                if resp.status == 401:
+                    await self._reauthenticate()
+                    async with self.session.get(url, headers=self._get_headers()) as resp2:
+                        if resp2.status == 200:
+                            details = await resp2.json()
+                elif resp.status == 200:
                     details = await resp.json()
-                    det_map = {}
-                    for d in details:
-                        item_id = d.get('itemId')
-                        if item_id:
-                            det_map[item_id.lower()] = d
-                            det_map[item_id] = d
-                    self.details_cache = det_map
-                    return self.details_cache
+
+            if details is not None:
+                det_map = {}
+                for d in details:
+                    item_id = d.get('itemId')
+                    if item_id:
+                        det_map[item_id.lower()] = d
+                        det_map[item_id] = d
+                self.details_cache = det_map
+                return self.details_cache
         except Exception as e:
             _LOGGER.error("Error fetching item details: %s", str(e))
         return self.details_cache
